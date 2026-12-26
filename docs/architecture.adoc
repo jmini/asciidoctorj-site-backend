@@ -1,0 +1,110 @@
+= Architecture
+:description: How a page is made, and what is in the jar
+
+The project is an Asciidoctor _backend_, named `jmini-html`: https://asciidoctor.org[Asciidoctor] reads the texts in AsciiDoc, and the backend decides how the HTML looks.
+It is a fork of https://github.com/spring-io/spring-asciidoctor-backends[spring-asciidoctor-backends], named _the original project_ here.
+
+This page is for the contributors: how a page is made, and what is in the jar. To use the backend, read the xref:user-guide.adoc[user guide].
+
+== From a text to a page
+
+[plantuml,page,svg]
+....
+!pragma layout smetana
+skinparam shadowing false
+skinparam defaultTextAlignment center
+skinparam ArrowColor #555555
+skinparam rectangle {
+  BorderColor #555555
+  BackgroundColor<<module>> #D6E6F7
+  BackgroundColor<<generated>> #DCEFD8
+  BackgroundColor<<manual>> #FFF3C4
+}
+hide stereotype
+
+rectangle "**AsciiDoc file**" <<manual>> as adoc
+rectangle "**Asciidoctor**\nwith its HTML converter" <<manual>> as asciidoctor
+rectangle "**Converter jmini-html**\nRuby" <<module>> as converter
+rectangle "**Code folding**\nJava" <<module>> as folding
+rectangle "**HTML page**" <<generated>> as page
+rectangle "**css, js, img**\nonce per site" <<generated>> as assets
+
+adoc --> asciidoctor : is read by
+asciidoctor --> converter : calls for each element
+converter --> folding : calls for the code
+converter --> page : writes
+converter --> assets : copies from the jar
+....
+
+Yellow: not in this project. Blue: this project. Green: the result.
+
+. **Asciidoctor finds the backend.** `SiteBackendExtensionRegistry` is a service of AsciidoctorJ, and loads the Ruby converter, which registers the name `jmini-html`.
+. **The converter extends the HTML converter of Asciidoctor.** It only writes the blocks of code itself. For the rest, it changes the attributes before (`stylesdir`, `linkcss`, ...),
+and the HTML after: the body is put in `body_template.html`, which has the banner and the button of the theme.
+. **The code is folded.** `CodeFolding` puts the imports and the parts between `@fold:on` and `@fold:off` in elements which the page can hide.
+. **The assets are copied to the folder of the site.** The _assets_ are the style sheet, the scripts, the images and the fonts. The attribute xref:configuration.adoc#site-root[`site-root`], or else the path given by the Gradle plugin, says where this folder is from the page.
+Font Awesome and the script of the tabs are only written for the pages which use them.
+
+The page can be read without scripts: without them, it has no colours in the code, no buttons, and the content of all the tabs one below the other.
+
+== In the page
+
+[cols="1,3"]
+|===
+|File |Role
+
+|`js/setup.js` |In the head, before the page is displayed: applies the theme, so that a dark page does not flash
+|`js/site.js` |After the page: the colours, the buttons of the code, the left menu
+|`js/asciidoctor-tabs.js` |The script of https://github.com/asciidoctor/asciidoctor-tabs[asciidoctor-tabs], the extension for the tabs, unchanged
+|`css/site.css` |All the styles
+|===
+
+[#highlighting]
+=== The colours of the code
+
+https://highlightjs.org[highlight.js] works in the page, on the text of a block. Since its version 11 it removes the elements which are in this text, for security.
+But here the callouts (the numbers in the code) and the folded parts are elements. The original project stays with the version 10 for this reason.
+
+`merge.js` solves it: it gives the text alone to highlight.js, then puts the elements back at their place in the result. When an element starts in a coloured part and ends
+in another one, the part is cut in two. It only works on strings, so its tests need no browser.
+
+== In the jar
+
+AsciidoctorJ runs Asciidoctor, which is written in Ruby, on the JVM with JRuby. A _gem_ is a package of Ruby. JRuby finds one in a jar if the jar has the layout of installed gems:
+
+----
+├── fr/jmini/asciidoctorj/sitebackend           the Java code
+├── gems
+│   ├── asciidoctorj-site-backend-0.0.0
+│   │   ├── data/assets                         css, js, img, fonts
+│   │   └── lib                                 the converter
+│   └── asciidoctor-tabs-<version>
+├── specifications                              one file for each gem
+└── META-INF/services                           the registration
+----
+
+The tasks of the build which create it:
+
+[cols="1,3"]
+|===
+|Task |Role
+
+|`bundleAssets` |esbuild makes `site.css`, `setup.js` and `site.js` from `src/main/css` and `src/main/js`
+|`gem` |Creates the layout above, with the gem asciidoctor-tabs of rubygems.org
+|`jar` |Adds the Java classes
+|===
+
+The published library has no dependency: AsciidoctorJ is given by the Gradle or the Maven plugin.
+
+== Tests
+
+[cols="1,3"]
+|===
+|What |Content
+
+|`SiteBackendTests` |Converts pages with AsciidoctorJ and the jar layout, and checks the HTML and the files which are written
+|`CodeFoldingTests` |Converts a file and compares with the expected HTML
+|`OptionsTests` |The values of the attribute `fold`, for a page and a block
+|`src/test/js` |The merge of the colours, with `node --test`
+|`docs/` |This site. It shows the features, and has a subfolder. To be looked at in the two themes: there is no automatic test in a browser
+|===

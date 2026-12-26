@@ -1,19 +1,47 @@
 = Features
 Jane Doe; John Doe
-:revnumber: {project-version}
+:description: What a page can contain, with its source
 :experimental:
 
-This page uses what the backend can show. Switch the theme at the top of the page to see both.
+What a page can contain with `jmini-html`, a _backend_ of https://asciidoctor.org[Asciidoctor] for documentation sites: it decides how the HTML made from texts in AsciiDoc looks. Each part is shown as it looks, with its source when it is not obvious.
+To make a site with it, read the xref:user-guide.adoc[user guide].
+
+== Around the text
+
+This page is an example of it:
+
+* **The banner**, at the top, has the title of the site, and the switch between the light and the dark mode. The first time, the mode is the one of the system.
+* **The left menu** has the headings of the page, and follows it when you scroll. On a small screen, a button opens it.
+* **The gray line** under the title has the authors, the version and the date. The two authors of this page are invented, to show it:
+
+[source,asciidoc]
+----
+= Features
+Jane Doe; John Doe
+----
+
+The title of the site and the left menu are set in the xref:configuration.adoc[configuration].
 
 == Code
 
-The numbers are not copied with the code:
+[source,asciidoc,subs="specialcharacters"]
+----
+[source,java]
+-----
+int count = accounts.size(); // <1>
+-----
+<1> A callout
+----
 
 [source,java]
 ----
 int count = accounts.size(); // <1>
 ----
 <1> A callout
+
+A _callout_ is a number in the code, with its explanation below. The button to copy the code is at the bottom right of the block, when the mouse is over it. It does not copy the callouts.
+
+The language of the block, here `java`, gives the colours. The languages are the ones of https://highlightjs.org[highlight.js] which are in https://github.com/jmini/asciidoctorj-site-backend/blob/main/src/main/js/site/highlight.js[this list], for example GraphQL:
 
 [source,graphql]
 ----
@@ -24,7 +52,7 @@ query country($code: ID!) {
 }
 ----
 
-The language of a block gives the colours. A block without a language has none:
+A block without a language has no colours:
 
 ----
 docs
@@ -33,8 +61,33 @@ docs
 
 === Folded parts
 
-In Java, Kotlin and Groovy, the imports are folded. The comments `@fold:on` and `@fold:off` fold another part, with an optional text in its place.
-The button at the bottom right of the block shows everything.
+A part of the code which is _folded_ is hidden until the reader asks for it, with a button next to the one to copy. In Java, Kotlin and Groovy, the imports are folded.
+The comments `@fold:on` and `@fold:off` fold another part, with an optional text in its place:
+
+[source,asciidoc,subs="specialcharacters"]
+----
+[source,java]
+-----
+package com.example;
+
+import java.util.List;
+import java.util.Map;
+
+public class Account {
+
+    // @fold:on // fields
+    private String name;
+
+    private List<String> tags;
+    // @fold:off
+
+    public String getName() {
+        return this.name; // <1>
+    }
+}
+-----
+<1> A callout after a folded part
+----
 
 [source,java]
 ----
@@ -58,7 +111,14 @@ public class Account {
 ----
 <1> A callout after a folded part
 
-The attribute `fold` of the document or of a block changes this: `[source,java,fold="none"]`, or `fold="-imports"`.
+The attribute `fold` changes this for the site, a page or a block. Its values are `imports`, `tags` (the parts between the comments), `all` or `none`:
+
+[source,asciidoc]
+----
+[source,java,fold="none"]
+----
+
+For a block, `-imports` or `+tags` removes or adds one kind to the value of the page.
 
 == Tabs
 
@@ -80,22 +140,30 @@ Another one
 ====
 Gradle::
 +
-[source,shell]
------
-./gradlew asciidoctor
------
+One line
 
 Maven::
 +
-[source,shell]
------
-mvn asciidoctor:process-asciidoc
------
+Another one
 ====
+
+The block is the one of https://github.com/asciidoctor/asciidoctor-tabs[asciidoctor-tabs], which is in the library.
 
 == Diagrams and images
 
 An image has a white background in the dark mode, because a diagram often has dark texts:
+
+[source,asciidoc]
+----
+[plantuml,pages,svg]
+....
+!pragma layout smetana
+skinparam shadowing false
+rectangle "AsciiDoc files" as adoc
+rectangle "A site" as site
+adoc -right-> site : jmini-html
+....
+----
 
 [plantuml,pages,svg]
 ....
@@ -106,7 +174,14 @@ rectangle "A site" as site
 adoc -right-> site : jmini-html
 ....
 
+The diagrams are made by https://docs.asciidoctor.org/diagram-extension/latest/[Asciidoctor Diagram], which is not in the library: add it to your build. Without it, the page shows the text of the diagram.
+
 == Admonitions
+
+[source,asciidoc]
+----
+NOTE: This is a note.
+----
 
 NOTE: This is a note.
 
@@ -119,6 +194,8 @@ WARNING: This is a warning.
 CAUTION: This needs caution.
 
 == Other blocks
+
+They have the usual https://docs.asciidoctor.org/asciidoc/latest/syntax-quick-reference/[syntax of AsciiDoc].
 
 .A table
 [cols="1,2"]
@@ -143,4 +220,11 @@ An example
 [quote,Somebody]
 A quote.
 
-Press kbd:[Ctrl+C]. An icon of Font Awesome 4: icon:github[]
+A key and an icon of https://fontawesome.com/v4/icons/[Font Awesome 4] are in the text. The key needs the attribute `experimental` of Asciidoctor:
+
+[source,asciidoc]
+----
+Press kbd:[Ctrl+C]. An icon: icon:github[]
+----
+
+Press kbd:[Ctrl+C]. An icon: icon:github[]

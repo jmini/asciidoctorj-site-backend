@@ -1,0 +1,17 @@
+= Architecture decision records
+:description: Why the project is built this way
+
+xref:../index.adoc[AsciidoctorJ site backend] is a _backend_ of https://asciidoctor.org[Asciidoctor]: it decides how the HTML made from texts in AsciiDoc looks. It is a fork of the backend of the Spring documentation.
+
+An _architecture decision record_ (ADR) says what was decided for the project, why, and which other options there were. This list is for its contributors. To use the backend, read the xref:../user-guide.adoc[user guide].
+
+There is one file per decision, in the format described in xref:0001-record-architecture-decisions.adoc[Record architecture decisions]. The lines before the status only present the project, they are not a part of the decision.
+
+[cols="1,8,2"]
+|===
+|# |Decision |Status
+
+|xref:0001-record-architecture-decisions.adoc[1] |Record architecture decisions |accepted
+|xref:0002-fork-the-spring-backend.adoc[2] |Fork the backend of Spring, and remove what is specific to it |accepted
+|xref:0003-semantic-versioning.adoc[3] |Semantic versioning |accepted
+|===

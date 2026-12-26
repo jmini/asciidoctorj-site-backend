@@ -1,0 +1,23 @@
+= 1. Record architecture decisions
+
+xref:../index.adoc[AsciidoctorJ site backend] is a _backend_ of https://asciidoctor.org[Asciidoctor] for documentation sites: it decides how the HTML made from texts in AsciiDoc looks. It is a fork of https://github.com/spring-io/spring-asciidoctor-backends[spring-asciidoctor-backends], the backend of the Spring documentation, named _the original project_ here.
+
+*Status:* accepted +
+*Date:* 2026-12-26
+
+== Context
+
+This project is a fork. What was removed, replaced or kept from the original project is visible in the git history, but not the reasons.
+
+== Decision
+
+Record each decision as an architecture decision record (ADR) in `docs/adr/`, one file per decision, numbered `NNNN-title.adoc`, in the format of
+https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions[Michael Nygard]: status, context, decision, consequences.
+
+The text of an accepted record can be corrected, completed or made more precise, as long as the decision and its reasons stay the same. A changed decision is a new record that supersedes the old one, and the old one's status says so.
+A decision which is not in a release yet can still be changed in its record.
+
+== Consequences
+
+* `CLAUDE.md` points to `docs/adr/` and asks for the records to be read before changing what they cover.
+* The records are published with the rest of `docs/`.

@@ -1,0 +1,107 @@
+= Configuration
+:description: The attributes and the colours
+
+`jmini-html` is a _backend_ of https://asciidoctor.org[Asciidoctor] for documentation sites: it decides how the HTML made from your texts in AsciiDoc looks.
+You configure it with _attributes_, the named values of Asciidoctor, in your Gradle or Maven build. This page is the reference of what you can set. To make a first site, read the xref:user-guide.adoc[user guide].
+
+For example, a site with a title and the left menu:
+
+[tabs]
+====
+Gradle::
++
+[source,groovy]
+.build.gradle
+-----
+asciidoctor {
+    attributes 'site-title': 'My project', 'toc': 'left'
+}
+-----
+
+Maven::
++
+[source,xml]
+.pom.xml, in the configuration of asciidoctor-maven-plugin
+-----
+<attributes>
+  <site-title>My project</site-title>
+  <toc>left</toc>
+</attributes>
+-----
+====
+
+An attribute can also be set for one page, under its title:
+
+[source,asciidoc]
+----
+= Install it
+:fold: none
+----
+
+[#attributes]
+== Attributes
+
+[cols="1,3"]
+|===
+|Attribute |Effect
+
+|`site-title`
+|The title in the banner, with a link to the `index.html` of the site. Without it, the banner has no title.
+
+|`toc`
+|From Asciidoctor. `left` shows the _left menu_: the headings of the page.
+
+|`index-link`
+|The target of the link _Back to index_, above the left menu of all the pages which are not named `index`. The default is `index.html`.
+
+|`fold`
+|What is folded in the code: `imports`, `tags`, `all` or `none`. The default is `all`. See the xref:features.adoc#folded-parts[folded parts].
+
+|`site-root`
+|The path from a page to the folder of the site, see <<site-root,Pages in a subfolder>>.
+|===
+
+[#site-root]
+== Pages in a subfolder
+
+The style sheet and the scripts are written once, in the folders `css`, `img` and `js` of the site. A page in a subfolder needs the path to them, which is the attribute `site-root`.
+
+The Gradle plugin gives this path, there is nothing to do. With Maven or another tool, set it under the title of the page: `..` in a subfolder, `../..` one level deeper.
+
+[source,asciidoc]
+.docs/guide/install.adoc
+----
+= Install it
+:site-root: ..
+----
+
+Without it, the page has its own copy of the three folders.
+
+[#colours]
+== Colours
+
+The colours are CSS variables. To change them, use a https://docs.asciidoctor.org/asciidoctor/latest/docinfo/[docinfo file]: Asciidoctor adds it to the head of the pages, after the style sheet.
+For example, to change the colour of the links in the light and in the dark mode:
+
+[source,html]
+.docs/docinfo.html
+----
+<style>
+:root { --link-font-color: #a03060; }
+html.dark-theme { --link-font-color: #f0a0c0; }
+</style>
+----
+
+Two attributes of Asciidoctor are needed: `docinfo` with the value `shared`, and `docinfodir`, the absolute path of the folder with this file, for the pages in a subfolder:
+
+[source,groovy]
+.build.gradle
+----
+attributes 'site-title': 'My project', 'toc': 'left',
+           'docinfo': 'shared', 'docinfodir': file('docs').absolutePath
+----
+
+The variables are in https://github.com/jmini/asciidoctorj-site-backend/blob/main/src/main/css/settings.css[settings.css]
+and https://github.com/jmini/asciidoctorj-site-backend/blob/main/src/main/css/settings-dark.css[settings-dark.css].
+
+Only the variables and the selector `html.dark-theme` are stable. The other classes of the HTML can change with a minor version, see the xref:adr/0003-semantic-versioning.adoc[rules of the versions].

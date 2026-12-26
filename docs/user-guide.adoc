@@ -1,0 +1,117 @@
+= User guide
+:description: A first site, from an empty folder to the published pages
+
+https://asciidoctor.org[Asciidoctor] converts texts written in https://docs.asciidoctor.org/asciidoc/latest/syntax-quick-reference/[AsciiDoc] to HTML.
+A _backend_ decides how the HTML looks. This one is named `jmini-html`, and is a library which you add to your build.
+
+In this guide you make a small documentation site with two pages, then you publish it. You need Java 17 or later, and Gradle or Maven.
+
+== Write two pages
+
+[source,asciidoc]
+.docs/index.adoc
+----
+= My project
+
+What it does, in one sentence.
+
+== Documentation
+
+* xref:guide/install.adoc[Install it]
+----
+
+[source,asciidoc]
+.docs/guide/install.adoc
+----
+= Install it
+
+== With a package manager
+
+[source,shell]
+-----
+brew install my-project
+-----
+----
+
+== Set up the build
+
+[tabs]
+======
+Gradle::
++
+.build.gradle
+include::../README.adoc[tags=gradle-setup]
+
+Maven::
++
+--
+In the `<plugins>` of `pom.xml`:
+
+include::../README.adoc[tags=maven-setup]
+--
+======
+
+`site-title` is the title of the site, in the banner at the top of all the pages. `toc` with the value `left` shows the _left menu_: the headings of the page.
+
+Do not set `source-highlighter`, the attribute of Asciidoctor for the colours of the code: here they are added in the page.
+
+== Convert the pages
+
+[tabs]
+====
+Gradle::
++
+[source,shell]
+-----
+./gradlew asciidoctor
+-----
++
+The site is in `build/docs/asciidoc`.
+
+Maven::
++
+[source,shell]
+-----
+mvn asciidoctor:process-asciidoc
+-----
++
+The site is in `target/generated-docs`.
+====
+
+Open `index.html` in a browser, no server is needed:
+
+----
+├── index.html
+├── css
+│   └── site.css
+├── guide
+│   └── install.html
+├── img
+└── js
+----
+
+With Gradle, the gray line under the title shows the version of the project. If it says _version unspecified_, add `version = '1.0.0'` to `build.gradle`.
+
+[#maven-subfolder]
+[IMPORTANT]
+====
+With Maven, add `:site-root: ..` under the title of `install.adoc`, because this page is in a subfolder and Maven does not tell it to the backend:
+
+[source,asciidoc]
+----
+= Install it
+:site-root: ..
+----
+
+Without it, the page has its own copy of the folders `css`, `img` and `js`. With Gradle there is nothing to do.
+====
+
+== Publish it
+
+The site is a folder of static files: any web server can publish it. With https://pages.github.com[GitHub Pages], the branch `gh-pages` often contains it.
+The Gradle plugin https://github.com/ajoberstar/gradle-git-publish[gradle-git-publish] updates this branch.
+
+== Next steps
+
+* xref:features.adoc[Features]: what a page can contain, with tabs, callouts and folded code
+* xref:configuration.adoc[Configuration]: all the attributes, and how to change the colours

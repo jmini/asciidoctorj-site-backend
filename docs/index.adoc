@@ -1,27 +1,101 @@
 :github-readme: ../README.adoc
-:revnumber: {project-version}
 
 include::{github-readme}[tags=vardef]
 
 :projectpage: https://github.com/{gh-repo-owner}/{gh-repo-name}
+:description: An HTML backend of Asciidoctor for documentation sites
 
 include::{github-readme}[tags=header]
 
+For example, you write this text, with a tab for each build tool:
+
+[source,asciidoc,subs="specialcharacters"]
+----
+[tabs]
+====
+Gradle::
++
+[source,shell]
+-----
+./gradlew build # <1>
+-----
+
+Maven::
++
+[source,shell]
+-----
+mvn verify # <1>
+-----
+====
+<1> Runs the tests too
+----
+
+The page shows:
+
+[tabs]
+====
+Gradle::
++
+[source,shell]
+-----
+./gradlew build # <1>
+-----
+
+Maven::
++
+[source,shell]
+-----
+mvn verify # <1>
+-----
+====
+<1> Runs the tests too
+
 include::{github-readme}[tags=description]
 
-See the xref:features.adoc[features], on a page made with this backend, as this one.
+This site is made with it.
 
 include::{github-readme}[tags=fork]
 
-include::{github-readme}[tags=usage]
+== Documentation
+
+Start here:
+
+* xref:user-guide.adoc[User guide]: a first site, from an empty folder to the published pages
+
+To decide if it is for you:
+
+* <<alternatives,When to use something else>>
+* xref:spring-style-guide.adoc[Example]: a long page, the style guide of the Spring documentation
+
+Then, when you need it:
+
+* xref:features.adoc[Features]: what a page can contain, with its source
+* xref:configuration.adoc[Configuration]: the attributes and the colours
+
+To work on this project:
+
+* xref:architecture.adoc[Architecture]: how a page is made, and what is in the jar
+* xref:adr/index.adoc[Architecture decision records]: why it is built this way
+* xref:build.adoc[Build and release]: how to build, test and release the library
+
+[#alternatives]
+== When to use something else
+
+This backend is for small sites. Other solutions are better in these cases:
+
+* **Many pages**: there is no navigation and no search. https://antora.org[Antora] makes large sites, with the pages on the left and the headings on the right.
+* **Only other colours**: a style sheet is enough, for example one of https://github.com/darshandsoni/asciidoctor-skins[asciidoctor-skins]. It does not add a button to copy the code, or a switch for the dark mode.
+* **A PDF**: this backend only writes HTML. See https://docs.asciidoctor.org/pdf-converter/latest/[Asciidoctor PDF].
+
+The reasons for a fork are in the record xref:adr/0002-fork-the-spring-backend.adoc[Fork the backend of Spring].
 
 include::{github-readme}[tags=differences]
 
-== Links
+== Get in touch
 
-* The source code is on link:{projectpage}[GitHub]
-* xref:build.adoc[Build and release]
+* link:{issues}[Issue tracker], for a question or a problem
+* link:{projectpage}[GitHub project]
 
-include::{github-readme}[tags=contact-section]
+TIP: Do you want to improve this page? Please git-link:self[edit it on GitHub, edit].
 
 include::{github-readme}[tags=license-section]

@@ -1,0 +1,53 @@
+= 2. Fork the backend of Spring, and remove what is specific to it
+
+xref:../index.adoc[AsciidoctorJ site backend] is a _backend_ of https://asciidoctor.org[Asciidoctor] for documentation sites: it decides how the HTML made from texts in AsciiDoc looks. It is a fork of https://github.com/spring-io/spring-asciidoctor-backends[spring-asciidoctor-backends], the backend of the Spring documentation.
+
+*Status:* accepted +
+*Date:* 2026-12-26
+
+== Context
+
+Several projects publish a small documentation site made with Asciidoctor and Gradle. The default style of Asciidoctor is clean, but has no dark mode, no button to copy the code, and a
+menu which does not follow the page. The wishes: these features, static files, and almost nothing to configure or to copy in each project.
+
+The options:
+
+* **https://github.com/darshandsoni/asciidoctor-skins[asciidoctor-skins]**: about 50 style sheets for the HTML of Asciidoctor, to be copied in the project. +
+A style sheet changes the look only: no copy button, no menu which follows the page. Some skins are dark, but none has the two themes.
+Most of them load the default style, fonts or icons from other servers. The last change is from 2021.
+* **https://github.com/spring-io/spring-asciidoctor-backends[spring-asciidoctor-backends], as published**: the backend of the Spring documentation, a jar on Maven Central. It has the wished features. +
+It was used on two sites, and each one needed the same corrections: a style sheet to remove the logo, the colours and the block under the title, and a script to copy for the tabs.
+The list of highlighted languages is fixed, without GraphQL. All the files, 1.9 MB, are written in each folder with pages. The last release is `0.0.7`, from 2023.
+* **A new project, with the useful parts copied**: the simplest to clean, but the origin of the files and the work of their authors are not visible any more.
+* **A fork of spring-asciidoctor-backends**: GitHub shows where it comes from, the history is kept, and the changes of the original project can be compared and taken.
+
+== Decision
+
+Fork spring-asciidoctor-backends, at its commit `50554f4`. Keep its history, and make the changes in commits on top.
+
+Kept: the HTML converter, the style sheet, the scripts, the folding of the code.
+
+Removed, because it is specific to Spring or not needed for these sites:
+
+* the name, the logo and the colours of Spring
+* the PDF backend
+* the includes by convention (`include-code`), the chomp of the code, the rewrite of the anchors, the tabs with the roles `primary` and `secondary`
+* the build with Gulp and Concourse, replaced by esbuild and GitHub Actions
+
+Added:
+
+* the title of the site in the banner, and the author, the version and the date in one gray line
+* highlight.js 11 with more languages, see xref:../architecture.adoc#highlighting[how it keeps the callouts]
+* the extension asciidoctor-tabs, in the jar
+* the style sheet and the scripts once per site
+
+The module, the package and the backend have new names, so nobody confuses it with the original: `fr.jmini.asciidoctorj:site-backend` and `jmini-html`.
+
+== Consequences
+
+* A site needs one dependency, the name of the backend and a title. A correction is made once, for all the sites.
+* This project has to follow the new versions of Asciidoctor. The converter depends on the HTML which Asciidoctor writes, so CI tests several versions of AsciidoctorJ.
+* The changes are not proposed to the original project: they remove what Spring needs. The two diverge, and taking a later change of it is manual work.
+* The license stays Apache 2.0. The files which come from the original project keep their copyright, and say that they were changed.
+* The README says first that this is a fork, without affiliation with Spring.
+* On GitHub, a pull request of a fork targets the original project by default.
