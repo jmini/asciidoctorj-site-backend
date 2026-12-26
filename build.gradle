@@ -32,9 +32,22 @@ compileJava {
 
 repositories {
     mavenCentral()
+    ivy {
+        name = 'rubygems'
+        url = 'https://rubygems.org/downloads'
+        patternLayout { artifact '[module]-[revision].[ext]' }
+        metadataSources { artifact() }
+        content { includeGroup 'rubygems' }
+    }
+}
+
+configurations {
+    asciidoctorTabs
 }
 
 dependencies {
+    asciidoctorTabs "rubygems:asciidoctor-tabs:${libs.versions.asciidoctorTabs.get()}@gem"
+
     // Provided by the Asciidoctor which runs the backend, not published as a dependency
     compileOnly(libs.asciidoctorj) {
         version { strictly "$asciidoctorjVersion" }
@@ -99,7 +112,12 @@ tasks.named('check') {
     dependsOn testScripts
 }
 
-// The converter is written in Ruby: JRuby finds it in the jar as an installed gem
+// The converter is written in Ruby: JRuby finds it in the jar as an installed gem. asciidoctor-tabs is only
+// published as a gem, the jar has it too
+
+def tabsGem = {
+    tarTree(resources.gzip(tarTree(configurations.asciidoctorTabs.singleFile).matching { include 'data.tar.gz' }.singleFile))
+}
 
 def gem = tasks.register('gem', Sync) {
     into layout.buildDirectory.dir('gem')
@@ -107,14 +125,37 @@ def gem = tasks.register('gem', Sync) {
     from('src/main/ruby') {
         into gemFolder
     }
+    from(tabsGem) {
+        include 'lib/**', 'data/**', 'LICENSE'
+        into "gems/asciidoctor-tabs-${libs.versions.asciidoctorTabs.get()}"
+    }
+    from('node_modules/highlight.js/LICENSE') {
+        into 'META-INF/licenses'
+        rename { 'highlight.js.txt' }
+    }
+    from('LICENSE.txt') {
+        into 'META-INF'
+    }
     from('src/main/gemspec') {
         into 'specifications'
+        filter { it.replace('@asciidoctor-tabs.version@', libs.versions.asciidoctorTabs.get()) }
+        rename 'asciidoctor-tabs.gemspec', "asciidoctor-tabs-${libs.versions.asciidoctorTabs.get()}.gemspec"
     }
     from(bundleAssets) {
         into "${gemFolder}/data/assets"
     }
     from('src/main/img') {
         into "${gemFolder}/data/assets/img"
+    }
+    from(tabsGem) {
+        include 'data/js/tabs.js'
+        eachFile { path = "${gemFolder}/data/assets/js/asciidoctor-tabs.js" }
+        includeEmptyDirs = false
+    }
+    from('node_modules/font-awesome') {
+        include 'css/font-awesome.min.css', 'fonts/fontawesome-webfont.woff2'
+        rename 'font-awesome.min.css', 'font-awesome.css'
+        into "${gemFolder}/data/assets"
     }
 }
 

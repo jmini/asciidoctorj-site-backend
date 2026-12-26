@@ -18,5 +18,6 @@ Gem::Specification.new do |s|
   s.version = "0.0.0"
   s.summary = "Asciidoctor backend for documentation sites"
   s.authors = ["Spring Team", "Jeremie Bresson"]
+  s.add_runtime_dependency "asciidoctor-tabs"
   s.files = ["lib/asciidoctorj-site-backend.rb"]
 end

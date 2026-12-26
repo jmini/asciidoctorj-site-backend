@@ -8,7 +8,9 @@ import java.util.Map;
 
 import org.asciidoctor.Asciidoctor;
 import org.asciidoctor.Attributes;
+import org.asciidoctor.AttributesBuilder;
 import org.asciidoctor.Options;
+import org.asciidoctor.OptionsBuilder;
 import org.asciidoctor.SafeMode;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
@@ -34,6 +36,10 @@ public final class Site {
         return convert(adoc, Map.of());
     }
 
+    public static String convertWithHtml5(String adoc) {
+        return ASCIIDOCTOR.convert(adoc, options(Map.of()).backend("html5").standalone(true).toFile(false).build());
+    }
+
     public static Document page(String adoc, Map<String, Object> attributes) {
         return Jsoup.parse(convert(adoc, attributes));
     }
@@ -54,7 +60,9 @@ public final class Site {
         }
     }
 
-    private static org.asciidoctor.OptionsBuilder options(Map<String, Object> attributes) {
-        return Options.builder().backend("jmini-html").safe(SafeMode.UNSAFE).attributes(Attributes.builder().attributes(attributes).build());
+    private static OptionsBuilder options(Map<String, Object> attributes) {
+        AttributesBuilder builder = Attributes.builder();
+        attributes.forEach(builder::attribute);
+        return Options.builder().backend("jmini-html").safe(SafeMode.UNSAFE).attributes(builder.build());
     }
 }

@@ -15,5 +15,6 @@
 
 # coding: utf-8
 
-require_relative "asciidoctorj-site-backend/docinfo_processor"
+require "asciidoctor-tabs"
 require_relative "asciidoctorj-site-backend/converter"
+require_relative "asciidoctorj-site-backend/docinfo_processor"

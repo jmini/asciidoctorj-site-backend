@@ -17,7 +17,9 @@
 
 class SiteDocinfoProcessor < Asciidoctor::Extensions::DocinfoProcessor
   def process(document)
-    %(<script src="js/setup.js"></script><script defer src="js/site.js"></script>)
+    return unless document.backend == "jmini-html"
+    setup, site = %w[js/setup.js js/site.js].map {|file| SiteHtml5Converter.site_path document, file }
+    %(<script src="#{setup}"></script><script defer src="#{site}"></script>)
   end
 end
 
