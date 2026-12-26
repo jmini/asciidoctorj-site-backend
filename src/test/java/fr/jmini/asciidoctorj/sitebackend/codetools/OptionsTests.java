@@ -16,9 +16,9 @@
 
 package fr.jmini.asciidoctorj.sitebackend.codetools;
 
-import org.junit.jupiter.api.Test;
-
 import static org.assertj.core.api.Assertions.assertThat;
+
+import org.junit.jupiter.api.Test;
 
 /**
  * Tests for {@link Options}.
@@ -27,73 +27,75 @@ import static org.assertj.core.api.Assertions.assertThat;
  */
 class OptionsTests {
 
-	@Test
-	void parseWhenHasDocumentReturnsExpected() {
-		Options<TestOption> options = Options.parse("one two", "", TestOption.class, TestOption.DEFAULTS);
-		assertThat(options).containsExactly(TestOption.ONE, TestOption.TWO);
-	}
+    @Test
+    void parseWhenHasDocumentReturnsExpected() {
+        Options<TestOption> options = Options.parse("one two", "", TestOption.class, TestOption.DEFAULTS);
+        assertThat(options).containsExactly(TestOption.ONE, TestOption.TWO);
+    }
 
-	@Test
-	void parseWhenHasDocumentNoneReturnsEmpty() {
-		Options<TestOption> options = Options.parse("none", "", TestOption.class, TestOption.DEFAULTS);
-		assertThat(options).isEmpty();
-	}
+    @Test
+    void parseWhenHasDocumentNoneReturnsEmpty() {
+        Options<TestOption> options = Options.parse("none", "", TestOption.class, TestOption.DEFAULTS);
+        assertThat(options).isEmpty();
+    }
 
-	@Test
-	void parseWhenHasDocumentAllReturnsAll() {
-		Options<TestOption> options = Options.parse("all", "", TestOption.class, TestOption.DEFAULTS);
-		assertThat(options).containsExactly(TestOption.values());
-	}
+    @Test
+    void parseWhenHasDocumentAllReturnsAll() {
+        Options<TestOption> options = Options.parse("all", "", TestOption.class, TestOption.DEFAULTS);
+        assertThat(options).containsExactly(TestOption.values());
+    }
 
-	@Test
-	void parseWhenHasDocumentWithAddsAndRemovesReturnsExpected() {
-		Options<TestOption> options = Options.parse("all -three -one", "", TestOption.class, TestOption.DEFAULTS);
-		assertThat(options).containsExactly(TestOption.TWO);
-	}
+    @Test
+    void parseWhenHasDocumentWithAddsAndRemovesReturnsExpected() {
+        Options<TestOption> options = Options.parse("all -three -one", "", TestOption.class, TestOption.DEFAULTS);
+        assertThat(options).containsExactly(TestOption.TWO);
+    }
 
-	@Test
-	void parseWhenHasDocumentWithBlockReturnsBlockValue() {
-		Options<TestOption> options = Options.parse("all", "two", TestOption.class, TestOption.DEFAULTS);
-		assertThat(options).containsExactly(TestOption.TWO);
-	}
+    @Test
+    void parseWhenHasDocumentWithBlockReturnsBlockValue() {
+        Options<TestOption> options = Options.parse("all", "two", TestOption.class, TestOption.DEFAULTS);
+        assertThat(options).containsExactly(TestOption.TWO);
+    }
 
-	@Test
-	void parseWhenHasDocumentWithBlockRemovalReturnsMerged() {
-		Options<TestOption> options = Options.parse("one two", "-two", TestOption.class, TestOption.DEFAULTS);
-		assertThat(options).containsExactly(TestOption.ONE);
-	}
+    @Test
+    void parseWhenHasDocumentWithBlockRemovalReturnsMerged() {
+        Options<TestOption> options = Options.parse("one two", "-two", TestOption.class, TestOption.DEFAULTS);
+        assertThat(options).containsExactly(TestOption.ONE);
+    }
 
-	@Test
-	void parseWhenHasDocumentWithBlockAdditionReturnsMerged() {
-		Options<TestOption> options = Options.parse("one", "+two", TestOption.class, TestOption.DEFAULTS);
-		assertThat(options).containsExactly(TestOption.ONE, TestOption.TWO);
-	}
+    @Test
+    void parseWhenHasDocumentWithBlockAdditionReturnsMerged() {
+        Options<TestOption> options = Options.parse("one", "+two", TestOption.class, TestOption.DEFAULTS);
+        assertThat(options).containsExactly(TestOption.ONE, TestOption.TWO);
+    }
 
-	@Test
-	void parseWhenNoneReturnsDefaults() {
-		Options<TestOption> options = Options.parse("", "", TestOption.class, TestOption.DEFAULTS);
-		assertThat(options).containsExactly(TestOption.ONE, TestOption.THREE);
-	}
+    @Test
+    void parseWhenNoneReturnsDefaults() {
+        Options<TestOption> options = Options.parse("", "", TestOption.class, TestOption.DEFAULTS);
+        assertThat(options).containsExactly(TestOption.ONE, TestOption.THREE);
+    }
 
-	@Test
-	void whenHasDocumentNoneWithBlockAdditionReturnsDefaultsWithAddition() {
-		Options<TestOption> options = Options.parse("", "+two", TestOption.class, TestOption.DEFAULTS);
-		assertThat(options).containsExactly(TestOption.ONE, TestOption.TWO, TestOption.THREE);
+    @Test
+    void whenHasDocumentNoneWithBlockAdditionReturnsDefaultsWithAddition() {
+        Options<TestOption> options = Options.parse("", "+two", TestOption.class, TestOption.DEFAULTS);
+        assertThat(options).containsExactly(TestOption.ONE, TestOption.TWO, TestOption.THREE);
 
-	}
+    }
 
-	@Test
-	void whenHasDocumentNoneWithBlockRemovalReturnsDefaultWithRemoval() {
-		Options<TestOption> options = Options.parse("", "-three", TestOption.class, TestOption.DEFAULTS);
-		assertThat(options).containsExactly(TestOption.ONE);
-	}
+    @Test
+    void whenHasDocumentNoneWithBlockRemovalReturnsDefaultWithRemoval() {
+        Options<TestOption> options = Options.parse("", "-three", TestOption.class, TestOption.DEFAULTS);
+        assertThat(options).containsExactly(TestOption.ONE);
+    }
 
-	enum TestOption {
+    enum TestOption {
 
-		ONE, TWO, THREE;
+        ONE,
+        TWO,
+        THREE;
 
-		static TestOption[] DEFAULTS = { ONE, THREE };
+        static TestOption[] DEFAULTS = { ONE, THREE };
 
-	}
+    }
 
 }

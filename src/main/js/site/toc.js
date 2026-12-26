@@ -14,11 +14,12 @@
  * limitations under the License.
  */
 
+import debounce from "lodash/debounce.js";
+import throttle from "lodash/throttle.js";
+
 (function () {
   "use strict";
 
-  const debounce = require("lodash/debounce");
-  const throttle = require("lodash/throttle");
 
   const debugMode = false;
 

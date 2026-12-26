@@ -27,21 +27,22 @@ import org.jruby.RubyObject;
  */
 public final class ListingContent {
 
-	private static final CodeFolding FOLDING = new CodeFolding();
+    private static final CodeFolding FOLDING = new CodeFolding();
 
-	private ListingContent() {
-	}
+    private ListingContent() {
+    }
 
-	/**
-	 * Convert the content of the given node before it is added to the HTML.
-	 * @param node the node to convert
-	 * @return the converted content
-	 */
-	public static RubyObject content(RubyObject node) {
-		Block listingBlock = (Block) NodeConverter.createASTNode(node);
-		String content = (String) listingBlock.getContent();
-		String converted = FOLDING.convert(listingBlock, (content != null) ? content : "");
-		return node.getRuntime().newString(converted);
-	}
+    /**
+     * Convert the content of the given node before it is added to the HTML.
+     * 
+     * @param node the node to convert
+     * @return the converted content
+     */
+    public static RubyObject content(RubyObject node) {
+        Block listingBlock = (Block) NodeConverter.createASTNode(node);
+        String content = (String) listingBlock.getContent();
+        String converted = FOLDING.convert(listingBlock, (content != null) ? content : "");
+        return node.getRuntime().newString(converted);
+    }
 
 }

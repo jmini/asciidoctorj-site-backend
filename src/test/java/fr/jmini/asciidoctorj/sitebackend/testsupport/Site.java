@@ -1,0 +1,60 @@
+package fr.jmini.asciidoctorj.sitebackend.testsupport;
+
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Map;
+
+import org.asciidoctor.Asciidoctor;
+import org.asciidoctor.Attributes;
+import org.asciidoctor.Options;
+import org.asciidoctor.SafeMode;
+import org.jsoup.Jsoup;
+import org.jsoup.nodes.Document;
+
+/**
+ * Creates pages with the backend.
+ */
+public final class Site {
+
+    private static final Asciidoctor ASCIIDOCTOR = Asciidoctor.Factory.create();
+
+    private Site() {
+    }
+
+    /**
+     * Converts the text without writing a file.
+     */
+    public static String convert(String adoc, Map<String, Object> attributes) {
+        return ASCIIDOCTOR.convert(adoc, options(attributes).standalone(true).toFile(false).build());
+    }
+
+    public static String convert(String adoc) {
+        return convert(adoc, Map.of());
+    }
+
+    public static Document page(String adoc, Map<String, Object> attributes) {
+        return Jsoup.parse(convert(adoc, attributes));
+    }
+
+    /**
+     * Writes a page and what it needs.
+     *
+     * @return the created file
+     */
+    public static Path write(String adoc, Path folder, Map<String, Object> attributes) {
+        try {
+            Files.createDirectories(folder);
+            Path source = Files.writeString(folder.resolve("page.adoc"), adoc);
+            ASCIIDOCTOR.convertFile(source.toFile(), options(attributes).toDir(folder.toFile()).build());
+            return folder.resolve("page.html");
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+    }
+
+    private static org.asciidoctor.OptionsBuilder options(Map<String, Object> attributes) {
+        return Options.builder().backend("jmini-html").safe(SafeMode.UNSAFE).attributes(Attributes.builder().attributes(attributes).build());
+    }
+}

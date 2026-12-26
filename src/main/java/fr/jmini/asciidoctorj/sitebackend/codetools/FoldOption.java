@@ -23,16 +23,16 @@ package fr.jmini.asciidoctorj.sitebackend.codetools;
  */
 enum FoldOption {
 
-	/**
-	 * Fold import statements.
-	 */
-	IMPORTS,
+    /**
+     * Fold import statements.
+     */
+    IMPORTS,
 
-	/**
-	 * Fold tags defined in comments.
-	 */
-	TAGS;
+    /**
+     * Fold tags defined in comments.
+     */
+    TAGS;
 
-	static final FoldOption[] DEFAULTS = FoldOption.values();
+    static final FoldOption[] DEFAULTS = FoldOption.values();
 
 }

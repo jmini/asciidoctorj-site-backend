@@ -14,10 +14,11 @@
  * limitations under the License.
  */
 
+import delay from "lodash/delay.js";
+
 (function () {
   "use strict";
 
-  const delay = require("lodash/delay");
 
   const localStorage = window.localStorage;
   const htmlElement = document.documentElement;

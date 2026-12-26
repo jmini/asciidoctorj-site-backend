@@ -14,10 +14,11 @@
  * limitations under the License.
  */
 
+import delay from "lodash/delay.js";
+
 (function () {
   "use strict";
 
-  const delay = require("lodash/delay");
 
   addCodeToolElements();
 

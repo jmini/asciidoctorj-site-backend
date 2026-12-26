@@ -1,44 +1,16 @@
 {
-  "name": "spring-doc-resources",
-  "description": "Spring Documentation Resources",
-  "version": "0.2.0",
-  "repository": "https://github.com/spring-io/spring-doc-resources",
+  "name": "asciidoctorj-site-backend",
+  "description": "The style sheet and the scripts of the pages",
+  "private": true,
   "license": "Apache-2.0",
-  "devDependencies": {
-    "autoprefixer": "^10.4.2",
-    "browser-pack-flat": "^3.4.2",
-    "browserify": "^17.0.0",
-    "cssnano": "^5.0.16",
-    "eslint": "^7.20.0",
-    "eslint-config-prettier": "^8.1.0",
-    "eslint-config-standard": "^16.0.2",
-    "gulp": "^4.0.2",
-    "gulp-buffer": "^0.0.2",
-    "gulp-concat": "^2.6.1",
-    "gulp-connect": "^5.7.0",
-    "gulp-eslint7": "^0.3.0",
-    "gulp-header": "^2.0.9",
-    "gulp-postcss": "^9.0.0",
-    "gulp-sourcemaps": "^3.0.0",
-    "gulp-stylelint": "^13.0.0",
-    "gulp-tap": "^2.0.0",
-    "gulp-terser": "^2.0.1",
-    "gulplog": "^1.0.0",
-    "highlight.js": "^10.6.0",
-    "lodash": "^4.17.21",
-    "postcss": "^8.2.6",
-    "postcss-import": "^14.0.0",
-    "prettier": "2.5.1",
-    "stylelint": "^13.0.0",
-    "stylelint-config-standard": "^20.0.0"
-  },
+  "type": "module",
   "scripts": {
-    "build": "gulp build --output $npm_config_output",
-    "dev": "gulp dev",
-    "format": "prettier --write .",
-    "checkFormat": "prettier --check ."
+    "build": "esbuild src/main/js/setup.js src/main/js/site.js src/main/css/site.css --bundle --minify --outbase=src/main --external:../img/* --target=chrome100,firefox100,safari15.4 --legal-comments=eof --log-level=warning"
   },
-  "dependencies": {
-    "fontawesome-4.7": "^4.7.0"
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "font-awesome": "4.7.0",
+    "highlight.js": "10.7.3",
+    "lodash": "4.17.21"
   }
 }

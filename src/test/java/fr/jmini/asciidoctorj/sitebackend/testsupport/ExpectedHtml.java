@@ -16,9 +16,9 @@
 
 package fr.jmini.asciidoctorj.sitebackend.testsupport;
 
-import java.util.function.Consumer;
-
 import static org.assertj.core.api.Assertions.assertThat;
+
+import java.util.function.Consumer;
 
 /**
  * An expected snippet of HTML.
@@ -28,19 +28,19 @@ import static org.assertj.core.api.Assertions.assertThat;
  */
 public class ExpectedHtml implements Consumer<String> {
 
-	private final String expected;
+    private final String expected;
 
-	ExpectedHtml(String expected) {
-		this.expected = expected;
-	}
+    ExpectedHtml(String expected) {
+        this.expected = expected;
+    }
 
-	@Override
-	public void accept(String actual) {
-		assertThat(actual).isEqualTo(this.expected);
-	}
+    @Override
+    public void accept(String actual) {
+        assertThat(actual).isEqualTo(this.expected);
+    }
 
-	public Consumer<String> whenIgnoringTrailingWhitespace() {
-		return (actual) -> assertThat(actual.replaceAll("(?m)\\s+$", "")).isEqualTo(this.expected);
-	}
+    public Consumer<String> whenIgnoringTrailingWhitespace() {
+        return (actual) -> assertThat(actual.replaceAll("(?m)\\s+$", "")).isEqualTo(this.expected);
+    }
 
 }

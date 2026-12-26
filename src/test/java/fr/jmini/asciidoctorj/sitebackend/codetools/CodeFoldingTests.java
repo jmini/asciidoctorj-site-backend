@@ -16,13 +16,14 @@
 
 package fr.jmini.asciidoctorj.sitebackend.codetools;
 
-import fr.jmini.asciidoctorj.sitebackend.testsupport.AsciidoctorExtension;
-import fr.jmini.asciidoctorj.sitebackend.testsupport.ConvertedHtml;
-import fr.jmini.asciidoctorj.sitebackend.testsupport.ExpectedHtml;
+import static org.assertj.core.api.Assertions.assertThat;
+
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 
-import static org.assertj.core.api.Assertions.assertThat;
+import fr.jmini.asciidoctorj.sitebackend.testsupport.AsciidoctorExtension;
+import fr.jmini.asciidoctorj.sitebackend.testsupport.ConvertedHtml;
+import fr.jmini.asciidoctorj.sitebackend.testsupport.ExpectedHtml;
 
 /**
  * Tests for {@link CodeFolding}.
@@ -32,61 +33,61 @@ import static org.assertj.core.api.Assertions.assertThat;
 @ExtendWith(AsciidoctorExtension.class)
 class CodeFoldingTests {
 
-	@Test
-	void convertWhenHasFoldCommentReturnsFolded(ConvertedHtml html, ExpectedHtml expected) {
-		assertThat(html.getElementByTag("code")).satisfies(expected);
-	}
+    @Test
+    void convertWhenHasFoldCommentReturnsFolded(ConvertedHtml html, ExpectedHtml expected) {
+        assertThat(html.getElementByTag("code")).satisfies(expected);
+    }
 
-	@Test
-	void convertWhenHasFoldCommentWithSpaceBeforeReturnsFolded(ConvertedHtml html, ExpectedHtml expected) {
-		assertThat(html.getElementByTag("code")).satisfies(expected);
-	}
+    @Test
+    void convertWhenHasFoldCommentWithSpaceBeforeReturnsFolded(ConvertedHtml html, ExpectedHtml expected) {
+        assertThat(html.getElementByTag("code")).satisfies(expected);
+    }
 
-	@Test
-	void convertWhenHasFoldCommentWithSpaceAfterReturnsFolded(ConvertedHtml html, ExpectedHtml expected) {
-		assertThat(html.getElementByTag("code")).satisfies(expected);
-	}
+    @Test
+    void convertWhenHasFoldCommentWithSpaceAfterReturnsFolded(ConvertedHtml html, ExpectedHtml expected) {
+        assertThat(html.getElementByTag("code")).satisfies(expected);
+    }
 
-	@Test
-	void convertWhenHasFoldCommentWithAltReturnsFolded(ConvertedHtml html, ExpectedHtml expected) {
-		assertThat(html.getElementByTag("code")).satisfies(expected);
-	}
+    @Test
+    void convertWhenHasFoldCommentWithAltReturnsFolded(ConvertedHtml html, ExpectedHtml expected) {
+        assertThat(html.getElementByTag("code")).satisfies(expected);
+    }
 
-	@Test
-	void convertWhenHasImportsReturnsFolded(ConvertedHtml html, ExpectedHtml expected) {
-		assertThat(html.getElementByTag("code")).satisfies(expected);
-	}
+    @Test
+    void convertWhenHasImportsReturnsFolded(ConvertedHtml html, ExpectedHtml expected) {
+        assertThat(html.getElementByTag("code")).satisfies(expected);
+    }
 
-	@Test
-	void convertWhenHasImportAndMultipleFoldComments(ConvertedHtml html, ExpectedHtml expected) {
-		assertThat(html.getElementByTag("code")).satisfies(expected);
-	}
+    @Test
+    void convertWhenHasImportAndMultipleFoldComments(ConvertedHtml html, ExpectedHtml expected) {
+        assertThat(html.getElementByTag("code")).satisfies(expected);
+    }
 
-	@Test
-	void convertWhenHasImportFoldingDisabledAsDocumentAttributeReturnsUnfolded(ConvertedHtml html,
-			ExpectedHtml expected) {
-		assertThat(html.getElementByTag("code")).satisfies(expected);
-	}
+    @Test
+    void convertWhenHasImportFoldingDisabledAsDocumentAttributeReturnsUnfolded(ConvertedHtml html,
+            ExpectedHtml expected) {
+        assertThat(html.getElementByTag("code")).satisfies(expected);
+    }
 
-	@Test
-	void convertWhenHasImportFoldingDisabledAsBlockAttributeReturnsUnfolded(ConvertedHtml html, ExpectedHtml expected) {
-		assertThat(html.getElementByTag("code")).satisfies(expected);
-	}
+    @Test
+    void convertWhenHasImportFoldingDisabledAsBlockAttributeReturnsUnfolded(ConvertedHtml html, ExpectedHtml expected) {
+        assertThat(html.getElementByTag("code")).satisfies(expected);
+    }
 
-	@Test
-	void convertWhenHasCodeFoldingDisabledAsDocumentAttributeReturnsUnfolded(ConvertedHtml html,
-			ExpectedHtml expected) {
-		assertThat(html.getElementByTag("code")).satisfies(expected);
-	}
+    @Test
+    void convertWhenHasCodeFoldingDisabledAsDocumentAttributeReturnsUnfolded(ConvertedHtml html,
+            ExpectedHtml expected) {
+        assertThat(html.getElementByTag("code")).satisfies(expected);
+    }
 
-	@Test
-	void convertWhenHasCodeFoldingDisabledAsBlockAttributeReturnsUnfolded(ConvertedHtml html, ExpectedHtml expected) {
-		assertThat(html.getElementByTag("code")).satisfies(expected);
-	}
+    @Test
+    void convertWhenHasCodeFoldingDisabledAsBlockAttributeReturnsUnfolded(ConvertedHtml html, ExpectedHtml expected) {
+        assertThat(html.getElementByTag("code")).satisfies(expected);
+    }
 
-	@Test
-	void convertWhenFoldingIsTurnedOffOnTheLastLineReturnsFolded(ConvertedHtml html, ExpectedHtml expected) {
-		assertThat(html.getElementByTag("code")).satisfies(expected);
-	}
+    @Test
+    void convertWhenFoldingIsTurnedOffOnTheLastLineReturnsFolded(ConvertedHtml html, ExpectedHtml expected) {
+        assertThat(html.getElementByTag("code")).satisfies(expected);
+    }
 
 }

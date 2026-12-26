@@ -1,23 +1,6 @@
-pluginManagement {
-	plugins {
-		id "io.spring.javaformat" version springJavaFormatVersion
-	}
-	resolutionStrategy {
-		eachPlugin {
-			if (requested.id.id == "io.spring.javaformat") {
-				useModule "io.spring.javaformat:spring-javaformat-gradle-plugin:$springJavaFormatVersion"
-			}
-		}
-	}
-	repositories {
-		gradlePluginPortal()
-		mavenCentral()
-	}
-}
-
 plugins {
-	id "com.gradle.enterprise" version "3.15.1"
-	id "io.spring.ge.conventions" version "0.0.15"
+    // Downloads the JDK of the toolchain if it is not installed
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
 }
 
-rootProject.name = "spring-asciidoctor-backends"
+rootProject.name = 'site-backend'

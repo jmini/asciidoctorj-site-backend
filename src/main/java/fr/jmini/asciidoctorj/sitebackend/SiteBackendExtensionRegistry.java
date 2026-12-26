@@ -26,9 +26,9 @@ import org.asciidoctor.jruby.extension.spi.ExtensionRegistry;
  */
 public class SiteBackendExtensionRegistry implements ExtensionRegistry {
 
-	@Override
-	public void register(Asciidoctor asciidoctor) {
-		asciidoctor.requireLibrary("asciidoctorj-site-backend");
-	}
+    @Override
+    public void register(Asciidoctor asciidoctor) {
+        asciidoctor.requireLibrary("asciidoctorj-site-backend");
+    }
 
 }
