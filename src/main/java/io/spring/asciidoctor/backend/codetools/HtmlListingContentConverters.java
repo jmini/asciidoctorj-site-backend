@@ -31,7 +31,6 @@ public final class HtmlListingContentConverters {
 	private static final ListingContentConverters converters;
 	static {
 		List<ListingContentConverter> converterInstances = new ArrayList<>();
-		converterInstances.add(new ChompListingContentConverter());
 		converterInstances.add(new FoldListingContentConverter());
 		converters = new ListingContentConverters(converterInstances);
 	}

@@ -1,6 +1,0 @@
-= Test Document
-
-[source,java]
-----
-Object o = /* @chomp:line */ new Object();
-----
