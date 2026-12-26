@@ -1,7 +1,10 @@
-/*
+/*!
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ *
+ * This applies to the rules under the class "doc". Their source is
+ * https://github.com/jmini/asciidoctorj-site-backend/blob/main/src/main/css/asciidoctor.css
  */
 
 /* Asciidoctor styling based on https://gitlab.com/antora/antora-ui-default/-/blob/8751b86b76d6779fbbcf0fccd58fafcf73c49260/src/css/doc.css */
@@ -33,52 +36,27 @@
   padding-bottom: 4rem;
 }
 
-/* Doc background embellishment */
-
-#doc {
-  background: no-repeat top right / 305px 147px;
-  background-image: url("../img/doc-background.svg");
-}
-
-.doc #header {
-  margin-right: var(--asciidoctor-doc-embellishment-margin-width);
-}
-
-/* Header Details */
-
-.doc #header .details {
-  background: var(--asciidoctor-details-background);
-  color: var(--asciidoctor-details-font-color);
-  padding: 1rem 1.5rem;
-  font-weight: 600;
-  font-size: 0.8em;
-}
+/* Author, version and date: one line under the title */
 
 .doc #header div.details {
-  display: flex;
-  flex-wrap: wrap;
+  margin-top: -0.75rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+  color: var(--asciidoctor-details-font-color);
 }
 
-#header .details br {
+.doc #header .details br {
   display: none;
 }
 
-.doc #header .details span.author:not(:last-of-type)::after {
-  content: "\2022";
-  font-weight: 400;
-  margin: 0.4em;
-  color: var(--asciidoctor-author-separator-color);
+.doc #header .details .author ~ .author::before {
+  content: "\2022\00a0";
 }
 
-.doc #header .details span.last-author::after {
-  display: none;
-}
-
-.doc #header .details #revnumber {
-  flex-basis: 100%;
-  margin-top: 0.5rem;
-  text-transform: capitalize;
-  font-weight: 200;
+.doc #header .details .author ~ #revnumber::before,
+.doc #header .details .author ~ #revdate:not(#revnumber ~ #revdate)::before,
+.doc #header .details :not(br) ~ #revremark::before {
+  content: "\2013\00a0";
 }
 
 /* Section setup */
@@ -931,27 +909,10 @@ i.fa.icon-warning {
   border-top: 1px solid var(--asciidoctor-section-divider-color);
 }
 
-/* Responsive and Dark Theme Overrides */
+/* A diagram often has dark texts and no background */
 
-html.dark-theme #doc {
-  background: no-repeat top right / 305px 147px;
-  background-image: url("../img/doc-background-dark.svg");
-}
-
-@media screen and (max-width: 1024px) {
-  #doc {
-    background: no-repeat top right / 203px 95px;
-    background-image: url("../img/doc-background.svg");
-  }
-  html.dark-theme #doc {
-    background: no-repeat top right / 203px 95px;
-    background-image: url("../img/doc-background-dark.svg");
-  }
-}
-
-@media screen and (max-width: 800px) {
-  html.dark-theme #doc,
-  #doc {
-    background: none;
-  }
+html.dark-theme .doc .imageblock img {
+  background: white;
+  padding: 0.75rem;
+  border-radius: 4px;
 }

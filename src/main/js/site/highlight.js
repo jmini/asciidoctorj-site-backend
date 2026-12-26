@@ -14,6 +14,11 @@
  * limitations under the License.
  */
 
+/*!
+ * Contains highlight.js, https://highlightjs.org
+ * Copyright (c) 2006, Ivan Sagalaev, BSD-3-Clause License
+ */
+
 import hljs from "highlight.js/lib/core";
 import asciidoc from "highlight.js/lib/languages/asciidoc";
 import bash from "highlight.js/lib/languages/bash";

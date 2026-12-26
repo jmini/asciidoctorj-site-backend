@@ -1,0 +1,76 @@
+/*!
+ * Tabs of https://github.com/asciidoctor/asciidoctor-tabs
+ * Based on its style sheet, Copyright (c) 2018-present Dan Allen, MIT License
+ */
+
+.doc .tabs {
+  margin: 1rem 0 0;
+}
+
+.doc .tabs > .content > .tablist.ulist {
+  margin: 0;
+}
+
+.doc .tablist > ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.doc .tablist > ul li {
+  position: relative;
+  margin: 0;
+  padding: 0.25rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--tabs-font-color);
+  background-color: var(--tabs-background-color);
+  border: 1px solid var(--tabs-border-color);
+  border-bottom: 0;
+  border-radius: 4px 4px 0 0;
+  cursor: pointer;
+}
+
+.doc .tablist > ul li:hover {
+  color: var(--tabs-hover-font-color);
+}
+
+.doc .tablist > ul li.is-selected,
+.doc .tabs.is-loading .tablist > ul li:first-child {
+  color: var(--tabs-selected-font-color);
+  background-color: var(--tabs-selected-background-color);
+}
+
+/* Hides the border of the panel under the selected tab */
+.doc .tablist > ul li.is-selected::after,
+.doc .tabs.is-loading .tablist > ul li:first-child::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background-color: var(--tabs-selected-background-color);
+}
+
+.doc .tabpanel {
+  padding: 1.25rem;
+  border: 1px solid var(--tabs-border-color);
+}
+
+.doc .tabpanel > :first-child {
+  margin-top: 0;
+}
+
+/* Without a script, all the panels are visible */
+html.js .doc .tabs.is-loading .tabpanel + .tabpanel,
+.doc .tabpanel.is-hidden {
+  display: none;
+}
+
+.doc .tablecontainer {
+  overflow-x: auto;
+}

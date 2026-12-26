@@ -28,11 +28,10 @@
     "Menlo", monospace;
   --body-background-color: white;
   --panel-background-color: #f6f8fa;
-  --panel-group-background-color: #e1e8e8;
   --panel-border-color: #eaedf0;
-  --color-accent-1: #ebf2f2;
-  --color-accent-2: #d7e7e7;
-  --color-accent-3: #6db33f;
+  --color-accent-1: #eef3f8;
+  --color-accent-2: #dbe6f1;
+  --color-accent-3: #1565c0;
   --body-font-color: #191e1e;
   --body-font-light-color: #273030;
   --body-font-dark-color: #141818;
@@ -43,10 +42,10 @@
   --selected-background-color: #191e1e;
 
   /* Layout */
-  --layout-banner-logo-offset: 18px;
-  --layout-banner-logo-height: 50px;
+  --layout-banner-title-offset: 18px;
+  --layout-banner-title-font-size: 1.15rem;
   --layout-max-width: 1400px;
-  --layout-banner-height: 80px;
+  --layout-banner-height: 56px;
   --layout-border-color: var(--color-accent-1);
   --layout-switchtheme-invert-filter: invert();
   --layout-switchtheme-background-color: var(--body-background-color);
@@ -54,11 +53,7 @@
   --layout-switchtheme-button-hover-color: var(--color-accent-1);
 
   /* Asciidoctor */
-  --asciidoctor-doc-embellishment-margin-width: 250px;
-  --asciidoctor-doc-background-embellishment-height: 147px;
-  --asciidoctor-details-background: var(--color-accent-1);
-  --asciidoctor-details-font-color: var(--body-font-light-color);
-  --asciidoctor-author-separator-color: var(--color-accent-3);
+  --asciidoctor-details-font-color: #6b7280;
   --asciidoctor-panel-background: var(--panel-background-color);
   --asciidoctor-panel-border-color: var(--panel-border-color);
   --asciidoctor-font-color: var(--body-font-color);
@@ -124,14 +119,12 @@
   --highlight-regex-font-color: #032f62;
 
   /* Tabs */
-  --tabs-border-color: var(--selected-background-color);
-  --tabs-background-color: var(--body-background-color);
-  --tabs-font-color: var(--body-font-color);
-  --tabs-selected-background-color: var(--selected-background-color);
-  --tabs-selected-font-color: var(--body-background-color);
+  --tabs-border-color: var(--panel-border-color);
+  --tabs-background-color: var(--panel-background-color);
+  --tabs-font-color: var(--body-font-light-color);
   --tabs-hover-font-color: var(--hover-link-font-color);
-  --tabs-hover-background: var(--color-accent-1);
-  --tabs-group-background-color: var(--panel-group-background-color);
+  --tabs-selected-background-color: var(--body-background-color);
+  --tabs-selected-font-color: var(--body-font-dark-color);
 
   /* TOC */
   --toc-width: 24rem;
@@ -161,20 +154,17 @@
 @media screen and (max-width: 1024px) {
   :root {
     --toc-width: 16rem;
-    --asciidoctor-doc-embellishment-margin-width: 140px;
   }
 }
 
 @media screen and (max-width: 800px) {
   :root {
     --layout-banner-height: 51px;
-    --layout-banner-logo-height: 30px;
-    --layout-banner-logo-offset: 10px;
+    --layout-banner-title-offset: 10px;
     --layout-border-color: var(--body-background-color);
     --toc-bar-display: block;
     --toc-bar-height: 24px;
     --toc-width: 0;
     --toc-display: none;
-    --asciidoctor-doc-embellishment-margin-width: 0;
   }
 }
