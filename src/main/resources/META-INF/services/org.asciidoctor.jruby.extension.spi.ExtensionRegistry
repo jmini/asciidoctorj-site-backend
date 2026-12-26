@@ -1,1 +1,1 @@
-io.spring.asciidoctor.backend.SpringBackendsExtensionRegistry
+fr.jmini.asciidoctorj.sitebackend.SiteBackendExtensionRegistry
