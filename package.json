@@ -5,12 +5,12 @@
   "license": "Apache-2.0",
   "type": "module",
   "scripts": {
-    "build": "esbuild src/main/js/setup.js src/main/js/site.js src/main/css/site.css --bundle --minify --outbase=src/main --external:../img/* --target=chrome100,firefox100,safari15.4 --legal-comments=eof --log-level=warning"
+    "build": "esbuild src/main/js/setup.js src/main/js/site.js src/main/css/site.css --bundle --minify --outbase=src/main --external:../img/* --target=chrome100,firefox100,safari15.4 --legal-comments=eof --log-level=warning",
+    "test": "node --test src/test/js/*.test.js"
   },
   "devDependencies": {
     "esbuild": "0.28.2",
     "font-awesome": "4.7.0",
-    "highlight.js": "10.7.3",
-    "lodash": "4.17.21"
+    "highlight.js": "11.13.0"
   }
 }

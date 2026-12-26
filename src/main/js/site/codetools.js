@@ -14,8 +14,6 @@
  * limitations under the License.
  */
 
-import delay from "lodash/delay.js";
-
 (function () {
   "use strict";
 
@@ -88,12 +86,12 @@ import delay from "lodash/delay.js";
   function onCopyButtonClick(preElement) {
     const codeElement = preElement.querySelector("code");
     const copy = codeElement.cloneNode(true);
-    for (const hideWhenFoldedElement of copy.querySelectorAll(
-      ".hide-when-unfolded"
+    for (const notCode of copy.querySelectorAll(
+      ".hide-when-unfolded, .conum, .conum + b"
     )) {
-      hideWhenFoldedElement.parentNode.removeChild(hideWhenFoldedElement);
+      notCode.remove();
     }
-    const text = copy.innerText;
+    const text = copy.textContent.replace(/[ \t]+$/gm, "").trimEnd();
     if (text) {
       window.navigator.clipboard
         .writeText(text + "\n")
@@ -114,7 +112,7 @@ import delay from "lodash/delay.js";
     const unfolding = !codeElement.classList.contains("unfolded");
     codeElement.classList.remove(unfolding ? "folding" : "unfolding");
     codeElement.classList.add(unfolding ? "unfolding" : "folding");
-    delay(function () {
+    setTimeout(function () {
       codeElement.classList.remove(unfolding ? "unfolding" : "folding");
       codeElement.classList.toggle("unfolded");
     }, 1100);

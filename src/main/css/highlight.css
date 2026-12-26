@@ -43,7 +43,6 @@
 }
 
 .hljs-built_in,
-.hljs-builtin-name,
 .hljs-number,
 .hljs-symbol,
 .hljs-literal {
@@ -66,7 +65,8 @@
 }
 
 .hljs-type,
-.hljs-class .hljs-title {
+.hljs-title.class_,
+.hljs-title.function_ {
   color: var(--highlight-type-font-color);
 }
 

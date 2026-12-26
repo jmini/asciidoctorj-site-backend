@@ -14,8 +14,7 @@
  * limitations under the License.
  */
 
-import debounce from "lodash/debounce.js";
-import throttle from "lodash/throttle.js";
+import { debounce, throttle } from "./timing.js";
 
 (function () {
   "use strict";
@@ -134,8 +133,7 @@ import throttle from "lodash/throttle.js";
         activateTopHeadingTocElement();
       }
     },
-    50,
-    { leading: true }
+    50
   );
 
   const onEndScroll = debounce(function () {
@@ -157,8 +155,7 @@ import throttle from "lodash/throttle.js";
     function () {
       updateFixedPositionClass();
     },
-    50,
-    { leading: true }
+    50
   );
 
   function onTocElementClick(event) {

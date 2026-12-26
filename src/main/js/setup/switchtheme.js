@@ -14,8 +14,6 @@
  * limitations under the License.
  */
 
-import delay from "lodash/delay.js";
-
 (function () {
   "use strict";
 
@@ -53,12 +51,12 @@ import delay from "lodash/delay.js";
 
   function onThemeChange() {
     if (this.checked) {
-      delay(function () {
+      setTimeout(function () {
         htmlElement.classList.add("dark-theme");
       }, 100);
       saveTheme("dark");
     } else {
-      delay(function () {
+      setTimeout(function () {
         htmlElement.classList.remove("dark-theme");
       }, 100);
       saveTheme("light");

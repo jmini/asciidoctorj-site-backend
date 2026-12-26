@@ -83,6 +83,22 @@ def bundleAssets = tasks.register('bundleAssets', com.github.gradle.node.npm.tas
     args = ['run', 'build', '--', "--outdir=${bundledAssets.get().asFile}"]
 }
 
+def testScripts = tasks.register('testScripts', com.github.gradle.node.npm.task.NpmTask) {
+    dependsOn 'npmInstall'
+    inputs.files('package.json', 'package-lock.json')
+    inputs.dir('src/main/js')
+    inputs.dir('src/test/js')
+    def marker = layout.buildDirectory.file('test-results/testScripts/passed')
+    outputs.file(marker)
+    args = ['test']
+    doLast {
+        marker.get().asFile.text = ''
+    }
+}
+tasks.named('check') {
+    dependsOn testScripts
+}
+
 // The converter is written in Ruby: JRuby finds it in the jar as an installed gem
 
 def gem = tasks.register('gem', Sync) {
