@@ -19,7 +19,7 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v6
       - name: Build with Gradle
-        run: ./gradlew build --console=plain --stacktrace
+        run: ./gradlew build asciidoctor --console=plain --stacktrace
 
   asciidoctorj-versions:
     name: "AsciidoctorJ ${{ matrix.asciidoctorj }}"

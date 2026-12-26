@@ -1,0 +1,146 @@
+= Features
+Jane Doe; John Doe
+:revnumber: {project-version}
+:experimental:
+
+This page uses what the backend can show. Switch the theme at the top of the page to see both.
+
+== Code
+
+The numbers are not copied with the code:
+
+[source,java]
+----
+int count = accounts.size(); // <1>
+----
+<1> A callout
+
+[source,graphql]
+----
+query country($code: ID!) {
+  country(code: $code) {
+    name
+  }
+}
+----
+
+The language of a block gives the colours. A block without a language has none:
+
+----
+docs
+└── index.adoc
+----
+
+=== Folded parts
+
+In Java, Kotlin and Groovy, the imports are folded. The comments `@fold:on` and `@fold:off` fold another part, with an optional text in its place.
+The button at the bottom right of the block shows everything.
+
+[source,java]
+----
+package com.example;
+
+import java.util.List;
+import java.util.Map;
+
+public class Account {
+
+    // @fold:on // fields
+    private String name;
+
+    private List<String> tags;
+    // @fold:off
+
+    public String getName() {
+        return this.name; // <1>
+    }
+}
+----
+<1> A callout after a folded part
+
+The attribute `fold` of the document or of a block changes this: `[source,java,fold="none"]`, or `fold="-imports"`.
+
+== Tabs
+
+[source,asciidoc]
+----
+[tabs]
+====
+Gradle::
++
+One line
+
+Maven::
++
+Another one
+====
+----
+
+[tabs]
+====
+Gradle::
++
+[source,shell]
+-----
+./gradlew asciidoctor
+-----
+
+Maven::
++
+[source,shell]
+-----
+mvn asciidoctor:process-asciidoc
+-----
+====
+
+== Diagrams and images
+
+An image has a white background in the dark mode, because a diagram often has dark texts:
+
+[plantuml,pages,svg]
+....
+!pragma layout smetana
+skinparam shadowing false
+rectangle "AsciiDoc files" as adoc
+rectangle "A site" as site
+adoc -right-> site : jmini-html
+....
+
+== Admonitions
+
+NOTE: This is a note.
+
+TIP: This is a tip.
+
+IMPORTANT: This is important.
+
+WARNING: This is a warning.
+
+CAUTION: This needs caution.
+
+== Other blocks
+
+.A table
+[cols="1,2"]
+|===
+|Name |Value
+
+|`toc` |`left`
+|`site-title` |The title in the banner
+|===
+
+* [x] A check list
+* [ ] Not done
+
+****
+A sidebar
+****
+
+====
+An example
+====
+
+[quote,Somebody]
+A quote.
+
+Press kbd:[Ctrl+C]. An icon of Font Awesome 4: icon:github[]

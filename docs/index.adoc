@@ -1,0 +1,27 @@
+:github-readme: ../README.adoc
+:revnumber: {project-version}
+
+include::{github-readme}[tags=vardef]
+
+:projectpage: https://github.com/{gh-repo-owner}/{gh-repo-name}
+
+include::{github-readme}[tags=header]
+
+include::{github-readme}[tags=description]
+
+See the xref:features.adoc[features], on a page made with this backend, as this one.
+
+include::{github-readme}[tags=fork]
+
+include::{github-readme}[tags=usage]
+
+include::{github-readme}[tags=differences]
+
+== Links
+
+* The source code is on link:{projectpage}[GitHub]
+* xref:build.adoc[Build and release]
+
+include::{github-readme}[tags=contact-section]
+
+include::{github-readme}[tags=license-section]

@@ -165,6 +165,66 @@ sourceSets {
     }
 }
 
+// The documentation is rendered with this backend
+
+def buildDate() {
+    return new Date().format('yyyy-MM-dd')
+}
+
+configurations {
+    asciidoctorExtensions
+}
+
+asciidoctorj {
+    version = libs.versions.asciidoctorj.get()
+    modules {
+        diagram.use()
+        diagram.version libs.versions.asciidoctorDiagram.get()
+    }
+    fatalWarnings(~/include file not found/, ~/tag .* not found/, ~/possible invalid reference/, ~/Failed to generate image/)
+}
+
+asciidoctor {
+    dependsOn 'jar'
+    inputs.file('README.adoc')
+    configurations 'asciidoctorExtensions'
+    sourceDir = file('docs')
+    baseDirFollowsSourceFile()
+    outputDir = file('build/docs/html5')
+    outputOptions {
+        backends 'jmini-html'
+    }
+    attributes = ['revdate'              : "${buildDate()}",
+                  'project-version'      : "$version",
+                  'artifacts-version-mvn': "$lastVersion",
+                  'imagesdir'            : '',
+                  'toc'                  : 'left',
+                  'toclevels'            : '3',
+                  'idprefix'             : '',
+                  'idseparator'          : '-',
+                  'site-title'           : 'AsciidoctorJ site backend']
+    dependencies {
+        asciidoctorExtensions project(':')
+        asciidoctorExtensions libs.asciidoctorj.diagram.plantuml
+        asciidoctorExtensions libs.asciidoctorj.git.link
+    }
+}
+
+gitPublish {
+    repoUri = 'git@github.com:' + "$githubRepositoryOwner" + '/' + "$githubRepositoryName" + '.git'
+    branch = 'gh-pages'
+
+    contents {
+        from "${file('build/docs/html5')}"
+    }
+
+    preserve {
+        include '.nojekyll'
+    }
+
+    commitMessage = "Update the 'gh-pages' branch."
+}
+
 // Written by 'publish', signed and uploaded by 'jreleaserDeploy'
 def repositoryPath = 'build/staging-deploy'
 
@@ -239,7 +299,9 @@ release {
         'clean',
         'build',
         'publish',
-        'jreleaserDeploy'
+        'jreleaserDeploy',
+        'asciidoctor',
+        'gitPublishPush'
     ]
     git {
         requireBranch.set('main')
@@ -278,4 +340,10 @@ tasks.withType(PublishToMavenRepository).configureEach {
 tasks.named('jreleaserDeploy') {
     dependsOn tasks.named('build'), tasks.named('publish')
     mustRunAfter checkLastVersionValueTask
+}
+tasks.named('gitPublishCopy') {
+    dependsOn asciidoctor
+}
+tasks.named('gitPublishPush') {
+    mustRunAfter tasks.named('jreleaserDeploy')
 }
