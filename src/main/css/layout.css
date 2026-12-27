@@ -16,17 +16,22 @@
  */
 
 #banner-container {
+  position: relative;
+  z-index: 10001;
   height: var(--layout-banner-height);
-  overflow: hidden;
+  background-color: var(--body-background-color);
   border-bottom: 1px solid var(--layout-border-color);
 }
 
 #banner {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
   height: 100%;
 }
 
 #site-title {
-  float: left;
+  flex-shrink: 0;
   margin-left: var(--layout-banner-title-offset);
   line-height: var(--layout-banner-height);
   font-size: var(--layout-banner-title-font-size);
@@ -50,8 +55,7 @@ div#switch-theme,
 
 html.js div#switch-theme {
   display: block;
-  float: right;
-  margin: 8px 6px 0 0;
+  margin: 0 6px 0 auto;
 }
 
 #switch-theme input {

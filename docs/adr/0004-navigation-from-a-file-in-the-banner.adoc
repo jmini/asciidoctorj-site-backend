@@ -1,0 +1,40 @@
+= 4. The navigation of the site comes from a file, and is in the banner
+
+xref:../index.adoc[AsciidoctorJ site backend] is a _backend_ of https://asciidoctor.org[Asciidoctor] for documentation sites: it decides how the HTML made from texts in AsciiDoc looks. It is a fork of https://github.com/spring-io/spring-asciidoctor-backends[spring-asciidoctor-backends], the backend of the Spring documentation.
+
+*Status:* accepted +
+*Date:* 2026-12-26
+
+== Context
+
+The menu on the left has the headings of the page. To go to another page, a reader had to go back to the index first. A site needs a navigation which is the same on all its pages.
+
+Where the list of the pages comes from:
+
+* **The build**, as a list in `build.gradle`: far from the pages, and to be written differently for Maven.
+* **The files of the folder**: nothing to write, but the order, the groups and short titles are not known.
+* **A file next to the pages**, with a list of links in AsciiDoc: the editor follows the links, and it is the same with each build tool. https://antora.org[Antora] does the same.
+
+Where it is displayed:
+
+* **On the left, with the headings of the page inside**: all the pages are visible, but the headings are mixed with them, and the menu of a long page is hard to read.
+* **Pages on the left, headings on the right**, as Antora: clear, but takes width from the text and the code.
+* **In the banner**: uses an empty place, and the menu on the left does not change. There is only room for a few entries.
+
+== Decision
+
+The attribute `site-nav` has the path of a file, `_nav.adoc` by convention. The first level of its list is in the banner, the second level is in menus which open below. There is no third level.
+
+A mistake in the file stops the build: a page which does not exist, an entry without a link, a third level.
+
+The menu on the left stays the one of the page. Its first entry is the title of the page, a link to the top: the banner is not visible after scrolling.
+
+Without the attribute there is no navigation, for the sites with one page.
+
+== Consequences
+
+* It is for small sites: about six entries in the banner.
+* The entries of a menu are not visible until it is opened.
+* A page which is not in the file, as a decision record, shows the index of its folder as the current entry.
+* The file is read for each page. It only knows the attributes of the build, so that the navigation is the same everywhere.
+* The menus open without scripts. A script closes them, and makes one menu of the navigation on a small screen.

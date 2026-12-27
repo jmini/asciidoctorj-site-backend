@@ -28,7 +28,8 @@ This project has no affiliation with Spring, and is not supported by its team. <
 The output is static: HTML files with one style sheet and a few scripts. A site has
 
 * a dark mode, which follows the setting of the system and can be switched
-* a left menu with the headings, which follows the page, and a layout for small screens
+* a navigation on all the pages, from a list in a file
+* a left menu with the title and the headings, which follows the page, and a layout for small screens
 * colours for the code, a button to copy it, and parts which can be folded
 * tabs, with the block `[tabs]` of https://github.com/asciidoctor/asciidoctor-tabs[asciidoctor-tabs]
 //end::description[]
@@ -116,6 +117,7 @@ The link:{homepage}user-guide.html[user guide] explains it from an empty folder,
 Compared to spring-asciidoctor-backends, the original project:
 
 * No branding: the title of the site in the banner, other colours, no images.
+* A navigation in the banner, from a file.
 * The author, the version and the date are one gray line.
 * The style sheet and the scripts are written once per site, not in each folder.
 * highlight.js 11, with more languages, for example GraphQL. A block without a language has no colours.

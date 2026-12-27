@@ -127,6 +127,11 @@
   --tabs-selected-background-color: var(--body-background-color);
   --tabs-selected-font-color: var(--body-font-dark-color);
 
+  /* Navigation */
+  --nav-font-color: var(--body-font-color);
+  --nav-current-font-color: var(--link-font-color);
+  --nav-hover-background-color: var(--color-accent-1);
+
   /* TOC */
   --toc-width: 24rem;
   --toc-display: block;

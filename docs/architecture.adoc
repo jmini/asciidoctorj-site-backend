@@ -39,8 +39,8 @@ converter --> assets : copies from the jar
 Yellow: not in this project. Blue: this project. Green: the result.
 
 . **Asciidoctor finds the backend.** `SiteBackendExtensionRegistry` is a service of AsciidoctorJ, and loads the Ruby converter, which registers the name `jmini-html`.
-. **The converter extends the HTML converter of Asciidoctor.** It only writes the blocks of code itself. For the rest, it changes the attributes before (`stylesdir`, `linkcss`, ...),
-and the HTML after: the body is put in `body_template.html`, which has the banner and the button of the theme.
+. **The converter extends the HTML converter of Asciidoctor.** It writes the blocks of code itself, and adds the title of the page to the left menu. For the rest, it changes the attributes before (`stylesdir`, `linkcss`, ...),
+and the HTML after: the body is put in `body_template.html`, which has the banner, the navigation and the button of the theme. `SiteNavigation` reads the file of the navigation with Asciidoctor, and gives the links from the page.
 . **The code is folded.** `CodeFolding` puts the imports and the parts between `@fold:on` and `@fold:off` in elements which the page can hide.
 . **The assets are copied to the folder of the site.** The _assets_ are the style sheet, the scripts, the images and the fonts. The attribute xref:configuration.adoc#site-root[`site-root`], or else the path given by the Gradle plugin, says where this folder is from the page.
 Font Awesome and the script of the tabs are only written for the pages which use them.
@@ -54,7 +54,7 @@ The page can be read without scripts: without them, it has no colours in the cod
 |File |Role
 
 |`js/setup.js` |In the head, before the page is displayed: applies the theme, so that a dark page does not flash
-|`js/site.js` |After the page: the colours, the buttons of the code, the left menu
+|`js/site.js` |After the page: the colours, the buttons of the code, the left menu, the navigation
 |`js/asciidoctor-tabs.js` |The script of https://github.com/asciidoctor/asciidoctor-tabs[asciidoctor-tabs], the extension for the tabs, unchanged
 |`css/site.css` |All the styles
 |===

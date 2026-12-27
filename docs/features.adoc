@@ -10,8 +10,8 @@ To make a site with it, read the xref:user-guide.adoc[user guide].
 
 This page is an example of it:
 
-* **The banner**, at the top, has the title of the site, and the switch between the light and the dark mode. The first time, the mode is the one of the system.
-* **The left menu** has the headings of the page, and follows it when you scroll. On a small screen, a button opens it.
+* **The banner**, at the top, has the title of the site, the navigation, and the switch between the light and the dark mode. The first time, the mode is the one of the system.
+* **The left menu** has the title and the headings of the page, and follows it when you scroll. On a small screen, a button opens it.
 * **The gray line** under the title has the authors, the version and the date. The two authors of this page are invented, to show it:
 
 [source,asciidoc]
@@ -20,7 +20,7 @@ This page is an example of it:
 Jane Doe; John Doe
 ----
 
-The title of the site and the left menu are set in the xref:configuration.adoc[configuration].
+The title, the navigation and the left menu are set in the xref:configuration.adoc[configuration].
 
 == Code
 

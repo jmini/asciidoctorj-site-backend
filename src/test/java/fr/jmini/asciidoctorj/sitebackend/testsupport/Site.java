@@ -50,10 +50,17 @@ public final class Site {
      * @return the created file
      */
     public static Path write(String adoc, Path folder, Map<String, Object> attributes) {
+        return write(adoc, folder, attributes, folder);
+    }
+
+    /**
+     * With the base folder of Asciidoctor, as the Maven plugin.
+     */
+    public static Path write(String adoc, Path folder, Map<String, Object> attributes, Path baseFolder) {
         try {
             Files.createDirectories(folder);
             Path source = Files.writeString(folder.resolve("page.adoc"), adoc);
-            ASCIIDOCTOR.convertFile(source.toFile(), options(attributes).toDir(folder.toFile()).build());
+            ASCIIDOCTOR.convertFile(source.toFile(), options(attributes).toDir(folder.toFile()).baseDir(baseFolder.toFile()).build());
             return folder.resolve("page.html");
         } catch (IOException e) {
             throw new UncheckedIOException(e);

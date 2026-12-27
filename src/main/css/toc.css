@@ -71,7 +71,8 @@ body.fixed-toc #toc {
   height: 100%;
 }
 
-#toc li.active > a {
+#toc li.active > a,
+#toc-page-title.active a {
   background-color: var(--toc-active-background-color);
   color: var(--toc-active-font-color);
 }
@@ -86,6 +87,16 @@ body.fixed-toc #toc {
 #toc ul.expanded,
 #toc ol.expanded {
   display: block;
+}
+
+#toc-page-title a {
+  line-height: 1.3;
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+}
+
+#toc-page-title ~ ul {
+  padding-left: 0.8rem;
 }
 
 #back-to-index {

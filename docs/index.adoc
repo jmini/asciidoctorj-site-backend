@@ -70,7 +70,7 @@ To decide if it is for you:
 Then, when you need it:
 
 * xref:features.adoc[Features]: what a page can contain, with its source
-* xref:configuration.adoc[Configuration]: the attributes and the colours
+* xref:configuration.adoc[Configuration]: the attributes, the navigation and the colours
 
 To work on this project:
 
@@ -83,7 +83,7 @@ To work on this project:
 
 This backend is for small sites. Other solutions are better in these cases:
 
-* **Many pages**: there is no navigation and no search. https://antora.org[Antora] makes large sites, with the pages on the left and the headings on the right.
+* **Many pages**: the navigation has room for about six entries and two levels, and there is no search. https://antora.org[Antora] makes large sites, with the pages on the left and the headings on the right.
 * **Only other colours**: a style sheet is enough, for example one of https://github.com/darshandsoni/asciidoctor-skins[asciidoctor-skins]. It does not add a button to copy the code, or a switch for the dark mode.
 * **A PDF**: this backend only writes HTML. See https://docs.asciidoctor.org/pdf-converter/latest/[Asciidoctor PDF].
 

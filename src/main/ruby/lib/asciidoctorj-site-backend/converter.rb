@@ -103,7 +103,7 @@ class SiteHtml5Converter
       html = html.sub("</head>", %(<link rel="stylesheet" href="#{self.class.site_path node, "css/font-awesome.css"}">\n</head>))
     end
     match = html.match(/^(.*<body.*?>)(.*)(<\/body>.*)$/m)
-    body = BODY_TEMPLATE % { site_title: site_title(node), body: match[2] }
+    body = BODY_TEMPLATE % { site_title: site_title(node), site_nav: SiteNavigation.to_html(node, self.class.site_root(node)), body: match[2] }
     return match[1] + body + match[3]
   end
 
@@ -162,10 +162,18 @@ end
 class DelegateHtml5Converter < Asciidoctor::Converter::Html5Converter
   def convert_outline(node, opts = {})
     outline = super
-    if node.node_name == "document" && node.attr("docname") != "index"
+    outline = page_title(node) + outline.to_s if node.node_name == "document"
+    if node.node_name == "document" && node.attr("docname") != "index" && node.attr("site-nav", "").empty?
       index_href = node.attr "index-link", "index.html"
       outline = %(<span id="back-to-index"><a href="#{index_href}">Back to index</a></span>) + outline
     end
     return outline
+  end
+
+  # The first entry of the menu, a link to the top of the page
+  def page_title(node)
+    return "" if node.noheader || node.notitle || !node.header?
+    title = node.header.title.gsub(/<\/?a\b[^>]*>/, "")
+    %(<span id="toc-page-title"><a href="#">#{title}</a></span>)
   end
 end

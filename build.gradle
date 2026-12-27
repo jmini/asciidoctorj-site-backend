@@ -202,7 +202,8 @@ asciidoctor {
                   'toclevels'            : '3',
                   'idprefix'             : '',
                   'idseparator'          : '-',
-                  'site-title'           : 'AsciidoctorJ site backend']
+                  'site-title'           : 'AsciidoctorJ site backend',
+                  'site-nav'             : '_nav.adoc']
     dependencies {
         asciidoctorExtensions project(':')
         asciidoctorExtensions libs.asciidoctorj.diagram.plantuml

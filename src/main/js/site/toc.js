@@ -25,6 +25,7 @@ import { debounce, throttle } from "./timing.js";
 
   let tocElement;
   let toggleTocElement;
+  let titleElement;
   let contentElement;
 
   let headingElements;
@@ -39,6 +40,7 @@ import { debounce, throttle } from "./timing.js";
   function onLoad() {
     tocElement = document.querySelector("#toc");
     toggleTocElement = document.querySelector("#toggle-toc");
+    titleElement = document.querySelector("#toc-page-title");
     contentElement = document.querySelector("#content");
     if (!tocElement || !contentElement) {
       return;
@@ -196,8 +198,19 @@ import { debounce, throttle } from "./timing.js";
 
   function activateTopHeadingTocElement() {
     debug("activating top header element");
+    if (titleElement && isBeforeFirstHeading()) {
+      activateTocElement(titleElement);
+      return;
+    }
     const topHeadingElement = getTopHeading();
     activateTocElement(headingElementToTocElement.get(topHeadingElement));
+  }
+
+  function isBeforeFirstHeading() {
+    return (
+      headingElements.length === 0 ||
+      headingElements[0].offsetTop > getTop() + 45
+    );
   }
 
   function getTopHeading() {

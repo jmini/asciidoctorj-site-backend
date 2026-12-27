@@ -1,10 +1,10 @@
 = Configuration
-:description: The attributes and the colours
+:description: The attributes, the navigation and the colours
 
 `jmini-html` is a _backend_ of https://asciidoctor.org[Asciidoctor] for documentation sites: it decides how the HTML made from your texts in AsciiDoc looks.
 You configure it with _attributes_, the named values of Asciidoctor, in your Gradle or Maven build. This page is the reference of what you can set. To make a first site, read the xref:user-guide.adoc[user guide].
 
-For example, a site with a title and the left menu:
+For example, a site with a title, a navigation and the left menu:
 
 [tabs]
 ====
@@ -14,7 +14,7 @@ Gradle::
 .build.gradle
 -----
 asciidoctor {
-    attributes 'site-title': 'My project', 'toc': 'left'
+    attributes 'site-title': 'My project', 'site-nav': '_nav.adoc', 'toc': 'left'
 }
 -----
 
@@ -25,6 +25,7 @@ Maven::
 -----
 <attributes>
   <site-title>My project</site-title>
+  <site-nav>_nav.adoc</site-nav>
   <toc>left</toc>
 </attributes>
 -----
@@ -49,16 +50,19 @@ An attribute can also be set for one page, under its title:
 |The title in the banner, with a link to the `index.html` of the site. Without it, the banner has no title.
 
 |`toc`
-|From Asciidoctor. `left` shows the _left menu_: the headings of the page.
+|From Asciidoctor. `left` shows the _left menu_: the title and the headings of the page.
 
 |`index-link`
-|The target of the link _Back to index_, above the left menu of all the pages which are not named `index`. The default is `index.html`.
+|The target of the link _Back to index_, above the left menu of all the pages which are not named `index`. The default is `index.html`. There is no such link with a navigation.
 
 |`fold`
 |What is folded in the code: `imports`, `tags`, `all` or `none`. The default is `all`. See the xref:features.adoc#folded-parts[folded parts].
 
 |`site-root`
 |The path from a page to the folder of the site, see <<site-root,Pages in a subfolder>>.
+
+|`site-nav`
+|The path of the file with the <<navigation,navigation>>, from the folder of the sources. Without it, there is no navigation.
 |===
 
 [#site-root]
@@ -75,7 +79,30 @@ The Gradle plugin gives this path, there is nothing to do. With Maven or another
 :site-root: ..
 ----
 
-Without it, the page has its own copy of the three folders.
+Without it, the page has its own copy of the three folders. If the site has a navigation, the build stops, and the message gives the line to add.
+
+[#navigation]
+== Navigation
+
+The _navigation_ is a list of links in the banner of all the pages. It is a file, given by `site-nav`:
+
+[source,asciidoc]
+.docs/_nav.adoc
+----
+* xref:guide/install.adoc[Install it] <1>
+* Project <2>
+** xref:adr/index.adoc[Decisions]
+** https://github.com/me/my-project[GitHub]
+----
+<1> A link, to a page or to another site
+<2> A group: a click on it shows its links. It can not be a link itself
+
+The rules of this file:
+
+* There are at most two levels, and room for about six entries in the banner.
+* A mistake stops the build: a link to a page which does not exist, an entry which is neither a link nor a group, a third level.
+* The entry of the current page is highlighted. For a page which is not in the list, it is the `index` page of its folder, if this one is in the list.
+* The file only knows the attributes of the build, not the ones of a page.
 
 [#colours]
 == Colours

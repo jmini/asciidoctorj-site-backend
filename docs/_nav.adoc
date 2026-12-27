@@ -1,0 +1,9 @@
+* xref:user-guide.adoc[User guide]
+* xref:features.adoc[Features]
+* xref:configuration.adoc[Configuration]
+* xref:spring-style-guide.adoc[Example]
+* Project
+** xref:architecture.adoc[Architecture]
+** xref:adr/index.adoc[Decision records]
+** xref:build.adoc[Build and release]
+** https://github.com/jmini/asciidoctorj-site-backend[GitHub]
