@@ -9,6 +9,8 @@ A fork of `spring-io/spring-asciidoctor-backends` (remote `upstream`), without i
 
 **Read `docs/adr/` before changing what a record covers.** Correct or complete a record when the code evolves, without changing its decision. A changed decision is a new record that supersedes the old one, except if it is not in a release yet.
 
+The convention plugins `build-logic/src/main/groovy/buildlogic.*.gradle` have the usual parts of the build (Java, format, publication, documentation, release), `build.gradle` has only the gem and its assets. The versions are in `gradle/libs.versions.toml`.
+
 ## Commands
 
 ```
