@@ -42,6 +42,7 @@ class SiteHtml5Converter
   def convert(node, transform = node.node_name, opts = nil)
     if transform == "document"
       configure_node_attrs node
+      @index = node if LlmsFiles.index? node, @site_root
       return postprocess(node, @htmlConverter.convert(node, transform, opts))
     end
     if transform == "listing"
@@ -53,6 +54,7 @@ class SiteHtml5Converter
   def write(output, target)
     File.write target, output, mode: "w:UTF-8"
     write_assets File.join(File.dirname(target), @site_root), output
+    LlmsFiles.new(@index).write File.dirname(target) if @index
   end
 
   # The assets are in the folder of the site: the path from a page to a file in it.
@@ -101,6 +103,9 @@ class SiteHtml5Converter
     html = html.gsub(TABS_SCRIPT, "") unless html.match? TABS_LIST
     if html.match? FONT_AWESOME_ICON
       html = html.sub("</head>", %(<link rel="stylesheet" href="#{self.class.site_path node, "css/font-awesome.css"}">\n</head>))
+    end
+    if LlmsFiles.list? node
+      html = html.sub("</head>", %(<link rel="describedby" href="#{self.class.site_path node, LlmsFiles::LIST}">\n</head>))
     end
     match = html.match(/^(.*<body.*?>)(.*)(<\/body>.*)$/m)
     body = BODY_TEMPLATE % { site_title: site_title(node), site_nav: SiteNavigation.to_html(node, self.class.site_root(node)), body: match[2] }

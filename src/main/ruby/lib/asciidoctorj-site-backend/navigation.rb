@@ -15,10 +15,19 @@ class SiteNavigation
   Link = Struct.new(:text, :href, :source)
   Group = Struct.new(:text, :links)
 
+  attr_reader :entries
+
+  def self.file?(document)
+    !document.attr("site-nav", "").empty?
+  end
+
   def self.to_html(document, site_root)
-    file = document.attr "site-nav"
-    return "" if file.nil? || file.empty?
-    new(document, site_root, file).to_html
+    file?(document) ? new(document, site_root, document.attr("site-nav")).to_html : ""
+  end
+
+  # Without the ones of the page
+  def self.build_attributes(document)
+    (document.options[:attributes] || {}).to_h.reject { |name, _| PAGE_ATTRIBUTES.include? name.to_s }
   end
 
   def initialize(document, site_root, file)
@@ -61,9 +70,8 @@ class SiteNavigation
 
   # The attributes are the ones of the build, so the navigation is the same on all the pages
   def read(document)
-    attributes = (document.options[:attributes] || {}).to_h.reject { |name, _| PAGE_ATTRIBUTES.include? name.to_s }
     navigation = Asciidoctor.load File.read(@file, encoding: "UTF-8"), safe: document.safe, backend: "html5",
-        base_dir: File.dirname(@file), attributes: attributes
+        base_dir: File.dirname(@file), attributes: self.class.build_attributes(document)
     lists = navigation.blocks.select { |block| block.context == :ulist }
     fail_with "it has no list" if lists.empty?
     lists.flat_map(&:items).map { |item| entry item }

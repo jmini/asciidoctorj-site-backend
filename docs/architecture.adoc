@@ -44,6 +44,7 @@ and the HTML after: the body is put in `body_template.html`, which has the banne
 . **The code is folded.** `CodeFolding` puts the imports and the parts between `@fold:on` and `@fold:off` in elements which the page can hide.
 . **The assets are copied to the folder of the site.** The _assets_ are the style sheet, the scripts, the images and the fonts. The attribute xref:configuration.adoc#site-root[`site-root`], or else the path given by the Gradle plugin, says where this folder is from the page.
 Font Awesome and the script of the tabs are only written for the pages which use them.
+. **The home page writes `llms.txt` and `llms-full.txt`**, the files xref:configuration.adoc#llms[for coding agents], if the site has a navigation. `LlmsFiles` takes the pages of `SiteNavigation`. https://github.com/asciidoctor/asciidoctor-reducer[asciidoctor-reducer] reads each one again, to have its text with the includes.
 
 The page can be read without scripts: without them, it has no colours in the code, no buttons, and the content of all the tabs one below the other.
 
@@ -78,6 +79,7 @@ AsciidoctorJ runs Asciidoctor, which is written in Ruby, on the JVM with JRuby. 
 │   ├── asciidoctorj-site-backend-0.0.0
 │   │   ├── data/assets                         css, js, img, fonts
 │   │   └── lib                                 the converter
+│   ├── asciidoctor-reducer-<version>
 │   └── asciidoctor-tabs-<version>
 ├── specifications                              one file for each gem
 └── META-INF/services                           the registration
@@ -90,7 +92,7 @@ The tasks of the build which create it:
 |Task |Role
 
 |`bundleAssets` |esbuild makes `site.css`, `setup.js` and `site.js` from `src/main/css` and `src/main/js`
-|`gem` |Creates the layout above, with the gem asciidoctor-tabs of rubygems.org
+|`gem` |Creates the layout above, with the gems asciidoctor-reducer and asciidoctor-tabs of rubygems.org
 |`jar` |Adds the Java classes
 |===
 
@@ -103,6 +105,7 @@ The published library has no dependency: AsciidoctorJ is given by the Gradle or 
 |What |Content
 
 |`SiteBackendTests` |Converts pages with AsciidoctorJ and the jar layout, and checks the HTML and the files which are written
+|`LlmsFilesTests` |Converts the index of a small site, and compares the two files
 |`CodeFoldingTests` |Converts a file and compares with the expected HTML
 |`OptionsTests` |The values of the attribute `fold`, for a page and a block
 |`src/test/js` |The merge of the colours, with `node --test`

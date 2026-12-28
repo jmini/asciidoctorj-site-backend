@@ -15,4 +15,5 @@ There is one file per decision, in the format described in xref:0001-record-arch
 |xref:0002-fork-the-spring-backend.adoc[2] |Fork the backend of Spring, and remove what is specific to it |accepted
 |xref:0003-semantic-versioning.adoc[3] |Semantic versioning |accepted
 |xref:0004-navigation-from-a-file-in-the-banner.adoc[4] |The navigation of the site comes from a file, and is in the banner |accepted
+|xref:0005-files-for-the-programs-which-read-the-site.adoc[5] |Files for the programs which read the site |accepted
 |===

@@ -18,5 +18,6 @@
 
 require "asciidoctor-tabs"
 require_relative "asciidoctorj-site-backend/navigation"
+require_relative "asciidoctorj-site-backend/llms"
 require_relative "asciidoctorj-site-backend/converter"
 require_relative "asciidoctorj-site-backend/docinfo_processor"

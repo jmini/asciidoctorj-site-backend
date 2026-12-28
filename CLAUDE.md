@@ -31,7 +31,7 @@ A fork of `spring-io/spring-asciidoctor-backends` (remote `upstream`), without i
 | `src/main/java` | The registration, and the folding of the code, called by the converter |
 | `src/main/css`, `src/main/js` | Bundled by esbuild into `css/site.css`, `js/setup.js` (in the head) and `js/site.js` |
 
-The jar contains the converter as an installed gem (`gems/`, `specifications/`), next to the gem `asciidoctor-tabs`: the task `gem` creates this layout.
+The jar contains the converter as an installed gem (`gems/`, `specifications/`), next to the gems `asciidoctor-tabs` and `asciidoctor-reducer`: the task `gem` creates this layout.
 
 ## Documentation
 

@@ -145,7 +145,7 @@ Maven::
 -----
 ====
 
-Convert the pages again.
+Convert the pages again. The site also has two new files, `llms.txt` and `llms-full.txt`: they are xref:configuration.adoc#llms[for coding agents].
 
 == Publish it
 

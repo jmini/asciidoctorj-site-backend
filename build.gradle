@@ -42,10 +42,12 @@ repositories {
 }
 
 configurations {
+    asciidoctorReducer
     asciidoctorTabs
 }
 
 dependencies {
+    asciidoctorReducer "rubygems:asciidoctor-reducer:${libs.versions.asciidoctorReducer.get()}@gem"
     asciidoctorTabs "rubygems:asciidoctor-tabs:${libs.versions.asciidoctorTabs.get()}@gem"
 
     // Provided by the Asciidoctor which runs the backend, not published as a dependency
@@ -112,12 +114,14 @@ tasks.named('check') {
     dependsOn testScripts
 }
 
-// The converter is written in Ruby: JRuby finds it in the jar as an installed gem. asciidoctor-tabs is only
-// published as a gem, the jar has it too
+// The converter is written in Ruby: JRuby finds it in the jar as an installed gem. asciidoctor-tabs and
+// asciidoctor-reducer are only published as gems, the jar has them too
 
-def tabsGem = {
-    tarTree(resources.gzip(tarTree(configurations.asciidoctorTabs.singleFile).matching { include 'data.tar.gz' }.singleFile))
+def gemContent = { configuration ->
+    tarTree(resources.gzip(tarTree(configuration.singleFile).matching { include 'data.tar.gz' }.singleFile))
 }
+def tabsGem = { gemContent(configurations.asciidoctorTabs) }
+def reducerGem = { gemContent(configurations.asciidoctorReducer) }
 
 def gem = tasks.register('gem', Sync) {
     into layout.buildDirectory.dir('gem')
@@ -129,6 +133,10 @@ def gem = tasks.register('gem', Sync) {
         include 'lib/**', 'data/**', 'LICENSE'
         into "gems/asciidoctor-tabs-${libs.versions.asciidoctorTabs.get()}"
     }
+    from(reducerGem) {
+        include 'lib/**', 'LICENSE'
+        into "gems/asciidoctor-reducer-${libs.versions.asciidoctorReducer.get()}"
+    }
     from('node_modules/highlight.js/LICENSE') {
         into 'META-INF/licenses'
         rename { 'highlight.js.txt' }
@@ -138,7 +146,8 @@ def gem = tasks.register('gem', Sync) {
     }
     from('src/main/gemspec') {
         into 'specifications'
-        filter { it.replace('@asciidoctor-tabs.version@', libs.versions.asciidoctorTabs.get()) }
+        filter { it.replace('@asciidoctor-tabs.version@', libs.versions.asciidoctorTabs.get()).replace('@asciidoctor-reducer.version@', libs.versions.asciidoctorReducer.get()) }
+        rename 'asciidoctor-reducer.gemspec', "asciidoctor-reducer-${libs.versions.asciidoctorReducer.get()}.gemspec"
         rename 'asciidoctor-tabs.gemspec', "asciidoctor-tabs-${libs.versions.asciidoctorTabs.get()}.gemspec"
     }
     from(bundleAssets) {
@@ -203,7 +212,8 @@ asciidoctor {
                   'idprefix'             : '',
                   'idseparator'          : '-',
                   'site-title'           : 'AsciidoctorJ site backend',
-                  'site-nav'             : '_nav.adoc']
+                  'site-nav'             : '_nav.adoc',
+                  'llms-full-pages'      : '!Example, !Project']
     dependencies {
         asciidoctorExtensions project(':')
         asciidoctorExtensions libs.asciidoctorj.diagram.plantuml

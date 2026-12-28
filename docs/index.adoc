@@ -70,7 +70,7 @@ To decide if it is for you:
 Then, when you need it:
 
 * xref:features.adoc[Features]: what a page can contain, with its source
-* xref:configuration.adoc[Configuration]: the attributes, the navigation and the colours
+* xref:configuration.adoc[Configuration]: the attributes, the navigation, the files for coding agents and the colours
 
 To work on this project:
 

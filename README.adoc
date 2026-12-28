@@ -29,6 +29,7 @@ The output is static: HTML files with one style sheet and a few scripts. A site 
 
 * a dark mode, which follows the setting of the system and can be switched
 * a navigation on all the pages, from a list in a file
+* with a navigation, the files `llms.txt` and `llms-full.txt`, for coding agents
 * a left menu with the title and the headings, which follows the page, and a layout for small screens
 * colours for the code, a button to copy it, and parts which can be folded
 * tabs, with the block `[tabs]` of https://github.com/asciidoctor/asciidoctor-tabs[asciidoctor-tabs]
@@ -118,6 +119,7 @@ Compared to spring-asciidoctor-backends, the original project:
 
 * No branding: the title of the site in the banner, other colours, no images.
 * A navigation in the banner, from a file.
+* The files `llms.txt` and `llms-full.txt`, for coding agents.
 * The author, the version and the date are one gray line.
 * The style sheet and the scripts are written once per site, not in each folder.
 * highlight.js 11, with more languages, for example GraphQL. A block without a language has no colours.
@@ -142,6 +144,6 @@ These parts have another license:
 
 * The style of the content (`asciidoctor.css`) comes from the https://gitlab.com/antora/antora-ui-default[default UI of Antora]: https://mozilla.org/MPL/2.0/[MPL 2.0]
 * https://highlightjs.org[highlight.js]: BSD 3-Clause
-* https://github.com/asciidoctor/asciidoctor-tabs[asciidoctor-tabs] and https://primer.style/octicons/[Octicons]: MIT
+* https://github.com/asciidoctor/asciidoctor-tabs[asciidoctor-tabs], https://github.com/asciidoctor/asciidoctor-reducer[asciidoctor-reducer] and https://primer.style/octicons/[Octicons]: MIT
 * https://fontawesome.com/v4/[Font Awesome 4.7]: SIL OFL 1.1 for the font, MIT for the style sheet
 //end::license-section[]

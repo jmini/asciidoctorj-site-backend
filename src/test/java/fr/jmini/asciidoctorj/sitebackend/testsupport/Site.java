@@ -59,12 +59,20 @@ public final class Site {
     public static Path write(String adoc, Path folder, Map<String, Object> attributes, Path baseFolder) {
         try {
             Files.createDirectories(folder);
-            Path source = Files.writeString(folder.resolve("page.adoc"), adoc);
-            ASCIIDOCTOR.convertFile(source.toFile(), options(attributes).toDir(folder.toFile()).baseDir(baseFolder.toFile()).build());
-            return folder.resolve("page.html");
+            return convert(Files.writeString(folder.resolve("page.adoc"), adoc), attributes, baseFolder);
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }
+    }
+
+    /**
+     * Converts a file next to it.
+     *
+     * @return the created file
+     */
+    public static Path convert(Path source, Map<String, Object> attributes, Path baseFolder) {
+        ASCIIDOCTOR.convertFile(source.toFile(), options(attributes).toDir(source.getParent().toFile()).baseDir(baseFolder.toFile()).build());
+        return source.resolveSibling(source.getFileName().toString().replace(".adoc", ".html"));
     }
 
     private static OptionsBuilder options(Map<String, Object> attributes) {

@@ -1,5 +1,5 @@
 = Configuration
-:description: The attributes, the navigation and the colours
+:description: The attributes, the navigation, the files for coding agents and the colours
 
 `jmini-html` is a _backend_ of https://asciidoctor.org[Asciidoctor] for documentation sites: it decides how the HTML made from your texts in AsciiDoc looks.
 You configure it with _attributes_, the named values of Asciidoctor, in your Gradle or Maven build. This page is the reference of what you can set. To make a first site, read the xref:user-guide.adoc[user guide].
@@ -63,6 +63,12 @@ An attribute can also be set for one page, under its title:
 
 |`site-nav`
 |The path of the file with the <<navigation,navigation>>, from the folder of the sources. Without it, there is no navigation.
+
+|`llms-pages`
+|The pages of `llms.txt`, see <<llms,For coding agents>>. The default is the home page and all the navigation. Empty: no file.
+
+|`llms-full-pages`
+|The pages of `llms-full.txt`, with the same syntax and the same default.
 |===
 
 [#site-root]
@@ -103,6 +109,46 @@ The rules of this file:
 * A mistake stops the build: a link to a page which does not exist, an entry which is neither a link nor a group, a third level.
 * The entry of the current page is highlighted. For a page which is not in the list, it is the `index` page of its folder, if this one is in the list.
 * The file only knows the attributes of the build, not the ones of a page.
+
+[#llms]
+== For coding agents
+
+A site with a navigation also has two files for the programs which read it, such as coding agents:
+
+* `llms.txt`, in the format of https://llmstxt.org[llmstxt.org]: the title, a summary, and the links to the home page and the pages of the navigation. All the pages tell where it is.
+* `llms-full.txt`: the text of these pages in one file. It is in AsciiDoc, with the content of its includes.
+
+There is nothing to configure. They are written with the home page, `index.adoc` in the folder of the sources. The summary is its attribute `description`, or else its first paragraph.
+To say more about a page in the list, add a description under its title:
+
+[source,asciidoc]
+----
+= Install it
+:description: The dependencies for Gradle and Maven
+----
+
+The attributes `llms-pages` and `llms-full-pages` choose the pages of each file. Here `Project` is a group of the navigation, `Install it` is another entry of the navigation, and `reference` is a folder:
+
+[cols="2,3"]
+|===
+|Value |Pages
+
+|`!Project` |All, without this entry of the navigation and its links
+|`!Project, reference/*.adoc` |The same, and all the pages of a folder. They do not need to be in the navigation
+|`Install it, index.adoc` |Only these ones, in this order
+|empty |None: the file is not written
+|===
+
+A name which does not exist stops the build.
+
+For example, to keep the pages about the development of the project out of the text:
+
+[source,groovy]
+.build.gradle
+----
+attributes 'site-title': 'My project', 'site-nav': '_nav.adoc', 'toc': 'left',
+           'llms-full-pages': '!Project'
+----
 
 [#colours]
 == Colours
