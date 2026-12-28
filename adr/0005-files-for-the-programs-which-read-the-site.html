@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Asciidoctor 2.0.26">
+<title>5. Files for the programs which read the site</title>
+<link rel="stylesheet" href="../css/site.css">
+<script src="../js/setup.js"></script><script defer src="../js/site.js"></script>
+<link rel="describedby" href="../llms.txt">
+</head>
+<body class="article toc2 toc-left"><div id="banner-container" class="container" role="banner">
+  <div id="banner" class="contained" role="banner">
+    <a id="site-title" href="../index.html">AsciidoctorJ site backend</a>
+    <button id="toggle-nav" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" aria-label="Site"><ul>
+<li><a href="../user-guide.html">User guide</a></li>
+<li><a href="../features.html">Features</a></li>
+<li><a href="../configuration.html">Configuration</a></li>
+<li><a href="../spring-style-guide.html">Example</a></li>
+<li><details><summary class="current">Project</summary>
+<ul>
+<li><a href="../architecture.html">Architecture</a></li>
+<li><a href="../adr/index.html" class="current" aria-current="true">Decision records</a></li>
+<li><a href="../build.html">Build and release</a></li>
+<li><a href="https://github.com/jmini/asciidoctorj-site-backend">GitHub</a></li>
+</ul></details></li>
+</ul></nav>
+    <div id="switch-theme">
+      <input type="checkbox" id="switch-theme-checkbox" />
+      <label for="switch-theme-checkbox">Dark Theme</label>
+    </div>
+  </div>
+</div>
+<div id="tocbar-container" class="container" role="navigation">
+  <div id="tocbar" class="contained" role="navigation">
+    <button id="toggle-toc"></button>
+  </div>
+</div>
+<div id="main-container" class="container">
+  <div id="main" class="contained">
+    <div id="doc" class="doc">
+<div id="header">
+<h1>5. Files for the programs which read the site</h1>
+<div class="details">
+<span id="revnumber">version 1.0.0,</span>
+<span id="revdate">2026-12-28</span>
+</div>
+<div id="toc" class="toc2">
+<div id="toctitle">Table of Contents</div>
+<span id="toc-page-title"><a href="#">5. Files for the programs which read the site</a></span><ul class="sectlevel1">
+<li><a href="#context">Context</a></li>
+<li><a href="#decision">Decision</a></li>
+<li><a href="#consequences">Consequences</a></li>
+</ul>
+</div>
+</div>
+<div id="content">
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p><a href="../index.html">AsciidoctorJ site backend</a> is a <em>backend</em> of <a href="https://asciidoctor.org">Asciidoctor</a> for documentation sites: it decides how the HTML made from texts in AsciiDoc looks. It is a fork of <a href="https://github.com/spring-io/spring-asciidoctor-backends">spring-asciidoctor-backends</a>, the backend of the Spring documentation.</p>
+</div>
+<div class="paragraph">
+<p><strong>Status:</strong> accepted<br>
+<strong>Date:</strong> 2026-12-27</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="context"><a class="anchor" href="#context"></a>Context</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A coding agent which uses a library reads its documentation. <a href="https://llmstxt.org">llms.txt</a> is a proposal for it: a file in Markdown with a summary of the site and the links to its pages. <code>llms-full.txt</code>, all the text in one file, is only a convention.</p>
+</div>
+<div class="paragraph">
+<p>The proposal also asks for a copy of each page in Markdown. In a site made with this backend, the pages are static HTML, which a program can read. The AsciiDoc file is not a good copy: its examples are often includes, so the code is missing.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="decision"><a class="anchor" href="#decision"></a>Decision</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A site with a navigation has the two files. They are written with its index, from the file of the navigation: there is nothing to maintain. There is no copy of each page.</p>
+</div>
+<div class="paragraph">
+<p><code>llms-full.txt</code> stays in AsciiDoc, with the includes resolved by <a href="https://github.com/asciidoctor/asciidoctor-reducer">asciidoctor-reducer</a>, which is in the jar as asciidoctor-tabs. A conversion to Markdown would lose a part of the syntax, for no known benefit.</p>
+</div>
+<div class="paragraph">
+<p>Each file has an attribute of the <a href="../configuration.html#llms">configuration</a>, <code>llms-pages</code> and <code>llms-full-pages</code>, which chooses its pages. The two use the same syntax: names of the navigation or paths, <code>!</code> to leave one out, empty for no file. A name which does not exist stops the build, as for the navigation.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="consequences"><a class="anchor" href="#consequences"></a>Consequences</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>All the links are relative: the address of the site is not needed, and a site in a folder of a domain has its own file.</p>
+</li>
+<li>
+<p>The pages are read a second time for <code>llms-full.txt</code>. The extensions for blocks and macros are switched off for it, otherwise the diagrams would be created again.</p>
+</li>
+<li>
+<p>The attributes of the build which a page uses are written before its text.</p>
+</li>
+<li>
+<p>A site without a navigation has none of the files.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div id="footer">
+<div id="footer-text">
+Version 1.0.0<br>
+Last updated 2026-12-28 09:14:05 +0100
+</div>
+</div>
+</div>
+  </div>
+</div>
+</body>
+</html>

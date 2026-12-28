@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Asciidoctor 2.0.26">
+<meta name="description" content="How a page is made, and what is in the jar">
+<title>Architecture</title>
+<link rel="stylesheet" href="css/site.css">
+<script src="js/setup.js"></script><script defer src="js/site.js"></script>
+<link rel="describedby" href="llms.txt">
+</head>
+<body class="article toc2 toc-left"><div id="banner-container" class="container" role="banner">
+  <div id="banner" class="contained" role="banner">
+    <a id="site-title" href="index.html">AsciidoctorJ site backend</a>
+    <button id="toggle-nav" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" aria-label="Site"><ul>
+<li><a href="user-guide.html">User guide</a></li>
+<li><a href="features.html">Features</a></li>
+<li><a href="configuration.html">Configuration</a></li>
+<li><a href="spring-style-guide.html">Example</a></li>
+<li><details><summary class="current">Project</summary>
+<ul>
+<li><a href="architecture.html" class="current" aria-current="page">Architecture</a></li>
+<li><a href="adr/index.html">Decision records</a></li>
+<li><a href="build.html">Build and release</a></li>
+<li><a href="https://github.com/jmini/asciidoctorj-site-backend">GitHub</a></li>
+</ul></details></li>
+</ul></nav>
+    <div id="switch-theme">
+      <input type="checkbox" id="switch-theme-checkbox" />
+      <label for="switch-theme-checkbox">Dark Theme</label>
+    </div>
+  </div>
+</div>
+<div id="tocbar-container" class="container" role="navigation">
+  <div id="tocbar" class="contained" role="navigation">
+    <button id="toggle-toc"></button>
+  </div>
+</div>
+<div id="main-container" class="container">
+  <div id="main" class="contained">
+    <div id="doc" class="doc">
+<div id="header">
+<h1>Architecture</h1>
+<div class="details">
+<span id="revnumber">version 1.0.0,</span>
+<span id="revdate">2026-12-28</span>
+</div>
+<div id="toc" class="toc2">
+<div id="toctitle">Table of Contents</div>
+<span id="toc-page-title"><a href="#">Architecture</a></span><ul class="sectlevel1">
+<li><a href="#from-a-text-to-a-page">From a text to a page</a></li>
+<li><a href="#in-the-page">In the page</a>
+<ul class="sectlevel2">
+<li><a href="#highlighting">The colours of the code</a></li>
+</ul>
+</li>
+<li><a href="#in-the-jar">In the jar</a></li>
+<li><a href="#tests">Tests</a></li>
+</ul>
+</div>
+</div>
+<div id="content">
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>The project is an Asciidoctor <em>backend</em>, named <code>jmini-html</code>: <a href="https://asciidoctor.org">Asciidoctor</a> reads the texts in AsciiDoc, and the backend decides how the HTML looks.
+It is a fork of <a href="https://github.com/spring-io/spring-asciidoctor-backends">spring-asciidoctor-backends</a>, named <em>the original project</em> here.</p>
+</div>
+<div class="paragraph">
+<p>This page is for the contributors: how a page is made, and what is in the jar. To use the backend, read the <a href="user-guide.html">user guide</a>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="from-a-text-to-a-page"><a class="anchor" href="#from-a-text-to-a-page"></a>From a text to a page</h2>
+<div class="sectionbody">
+<div class="imageblock">
+<div class="content">
+<img src="page.svg" alt="page" width="401" height="377">
+</div>
+</div>
+<div class="paragraph">
+<p>Yellow: not in this project. Blue: this project. Green: the result.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>Asciidoctor finds the backend.</strong> <code>SiteBackendExtensionRegistry</code> is a service of AsciidoctorJ, and loads the Ruby converter, which registers the name <code>jmini-html</code>.</p>
+</li>
+<li>
+<p><strong>The converter extends the HTML converter of Asciidoctor.</strong> It writes the blocks of code itself, and adds the title of the page to the left menu. For the rest, it changes the attributes before (<code>stylesdir</code>, <code>linkcss</code>, &#8230;&#8203;),
+and the HTML after: the body is put in <code>body_template.html</code>, which has the banner, the navigation and the button of the theme. <code>SiteNavigation</code> reads the file of the navigation with Asciidoctor, and gives the links from the page.</p>
+</li>
+<li>
+<p><strong>The code is folded.</strong> <code>CodeFolding</code> puts the imports and the parts between <code>@fold:on</code> and <code>@fold:off</code> in elements which the page can hide.</p>
+</li>
+<li>
+<p><strong>The assets are copied to the folder of the site.</strong> The <em>assets</em> are the style sheet, the scripts, the images and the fonts. The attribute <a href="configuration.html#site-root"><code>site-root</code></a>, or else the path given by the Gradle plugin, says where this folder is from the page.
+Font Awesome and the script of the tabs are only written for the pages which use them.</p>
+</li>
+<li>
+<p><strong>The home page writes <code>llms.txt</code> and <code>llms-full.txt</code></strong>, the files <a href="configuration.html#llms">for coding agents</a>, if the site has a navigation. <code>LlmsFiles</code> takes the pages of <code>SiteNavigation</code>. <a href="https://github.com/asciidoctor/asciidoctor-reducer">asciidoctor-reducer</a> reads each one again, to have its text with the includes.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>The page can be read without scripts: without them, it has no colours in the code, no buttons, and the content of all the tabs one below the other.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="in-the-page"><a class="anchor" href="#in-the-page"></a>In the page</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">File</th>
+<th class="tableblock halign-left valign-top">Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>js/setup.js</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">In the head, before the page is displayed: applies the theme, so that a dark page does not flash</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>js/site.js</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">After the page: the colours, the buttons of the code, the left menu, the navigation</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>js/asciidoctor-tabs.js</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The script of <a href="https://github.com/asciidoctor/asciidoctor-tabs">asciidoctor-tabs</a>, the extension for the tabs, unchanged</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>css/site.css</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">All the styles</p></td>
+</tr>
+</tbody>
+</table>
+<div class="sect2">
+<h3 id="highlighting"><a class="anchor" href="#highlighting"></a>The colours of the code</h3>
+<div class="paragraph">
+<p><a href="https://highlightjs.org">highlight.js</a> works in the page, on the text of a block. Since its version 11 it removes the elements which are in this text, for security.
+But here the callouts (the numbers in the code) and the folded parts are elements. The original project stays with the version 10 for this reason.</p>
+</div>
+<div class="paragraph">
+<p><code>merge.js</code> solves it: it gives the text alone to highlight.js, then puts the elements back at their place in the result. When an element starts in a coloured part and ends
+in another one, the part is cut in two. It only works on strings, so its tests need no browser.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="in-the-jar"><a class="anchor" href="#in-the-jar"></a>In the jar</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>AsciidoctorJ runs Asciidoctor, which is written in Ruby, on the JVM with JRuby. A <em>gem</em> is a package of Ruby. JRuby finds one in a jar if the jar has the layout of installed gems:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>├── fr/jmini/asciidoctorj/sitebackend           the Java code
+├── gems
+│   ├── asciidoctorj-site-backend-0.0.0
+│   │   ├── data/assets                         css, js, img, fonts
+│   │   └── lib                                 the converter
+│   ├── asciidoctor-reducer-&lt;version&gt;
+│   └── asciidoctor-tabs-&lt;version&gt;
+├── specifications                              one file for each gem
+└── META-INF/services                           the registration</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The tasks of the build which create it:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Task</th>
+<th class="tableblock halign-left valign-top">Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>bundleAssets</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">esbuild makes <code>site.css</code>, <code>setup.js</code> and <code>site.js</code> from <code>src/main/css</code> and <code>src/main/js</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gem</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Creates the layout above, with the gems asciidoctor-reducer and asciidoctor-tabs of rubygems.org</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>jar</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Adds the Java classes</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The published library has no dependency: AsciidoctorJ is given by the Gradle or the Maven plugin.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="tests"><a class="anchor" href="#tests"></a>Tests</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">What</th>
+<th class="tableblock halign-left valign-top">Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SiteBackendTests</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Converts pages with AsciidoctorJ and the jar layout, and checks the HTML and the files which are written</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>LlmsFilesTests</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Converts the index of a small site, and compares the two files</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>CodeFoldingTests</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Converts a file and compares with the expected HTML</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>OptionsTests</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The values of the attribute <code>fold</code>, for a page and a block</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>src/test/js</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The merge of the colours, with <code>node --test</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>docs/</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">This site. It shows the features, and has a subfolder. To be looked at in the two themes: there is no automatic test in a browser</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div id="footer">
+<div id="footer-text">
+Version 1.0.0<br>
+Last updated 2026-12-28 09:14:05 +0100
+</div>
+</div>
+</div>
+  </div>
+</div>
+</body>
+</html>

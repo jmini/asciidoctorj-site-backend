@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Asciidoctor 2.0.26">
+<title>2. Fork the backend of Spring, and remove what is specific to it</title>
+<link rel="stylesheet" href="../css/site.css">
+<script src="../js/setup.js"></script><script defer src="../js/site.js"></script>
+<link rel="describedby" href="../llms.txt">
+</head>
+<body class="article toc2 toc-left"><div id="banner-container" class="container" role="banner">
+  <div id="banner" class="contained" role="banner">
+    <a id="site-title" href="../index.html">AsciidoctorJ site backend</a>
+    <button id="toggle-nav" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" aria-label="Site"><ul>
+<li><a href="../user-guide.html">User guide</a></li>
+<li><a href="../features.html">Features</a></li>
+<li><a href="../configuration.html">Configuration</a></li>
+<li><a href="../spring-style-guide.html">Example</a></li>
+<li><details><summary class="current">Project</summary>
+<ul>
+<li><a href="../architecture.html">Architecture</a></li>
+<li><a href="../adr/index.html" class="current" aria-current="true">Decision records</a></li>
+<li><a href="../build.html">Build and release</a></li>
+<li><a href="https://github.com/jmini/asciidoctorj-site-backend">GitHub</a></li>
+</ul></details></li>
+</ul></nav>
+    <div id="switch-theme">
+      <input type="checkbox" id="switch-theme-checkbox" />
+      <label for="switch-theme-checkbox">Dark Theme</label>
+    </div>
+  </div>
+</div>
+<div id="tocbar-container" class="container" role="navigation">
+  <div id="tocbar" class="contained" role="navigation">
+    <button id="toggle-toc"></button>
+  </div>
+</div>
+<div id="main-container" class="container">
+  <div id="main" class="contained">
+    <div id="doc" class="doc">
+<div id="header">
+<h1>2. Fork the backend of Spring, and remove what is specific to it</h1>
+<div class="details">
+<span id="revnumber">version 1.0.0,</span>
+<span id="revdate">2026-12-28</span>
+</div>
+<div id="toc" class="toc2">
+<div id="toctitle">Table of Contents</div>
+<span id="toc-page-title"><a href="#">2. Fork the backend of Spring, and remove what is specific to it</a></span><ul class="sectlevel1">
+<li><a href="#context">Context</a></li>
+<li><a href="#decision">Decision</a></li>
+<li><a href="#consequences">Consequences</a></li>
+</ul>
+</div>
+</div>
+<div id="content">
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p><a href="../index.html">AsciidoctorJ site backend</a> is a <em>backend</em> of <a href="https://asciidoctor.org">Asciidoctor</a> for documentation sites: it decides how the HTML made from texts in AsciiDoc looks. It is a fork of <a href="https://github.com/spring-io/spring-asciidoctor-backends">spring-asciidoctor-backends</a>, the backend of the Spring documentation.</p>
+</div>
+<div class="paragraph">
+<p><strong>Status:</strong> accepted<br>
+<strong>Date:</strong> 2026-12-26</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="context"><a class="anchor" href="#context"></a>Context</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Several projects publish a small documentation site made with Asciidoctor and Gradle. The default style of Asciidoctor is clean, but has no dark mode, no button to copy the code, and a
+menu which does not follow the page. The wishes: these features, static files, and almost nothing to configure or to copy in each project.</p>
+</div>
+<div class="paragraph">
+<p>The options:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong><a href="https://github.com/darshandsoni/asciidoctor-skins">asciidoctor-skins</a></strong>: about 50 style sheets for the HTML of Asciidoctor, to be copied in the project.<br>
+A style sheet changes the look only: no copy button, no menu which follows the page. Some skins are dark, but none has the two themes.
+Most of them load the default style, fonts or icons from other servers. The last change is from 2021.</p>
+</li>
+<li>
+<p><strong><a href="https://github.com/spring-io/spring-asciidoctor-backends">spring-asciidoctor-backends</a>, as published</strong>: the backend of the Spring documentation, a jar on Maven Central. It has the wished features.<br>
+It was used on two sites, and each one needed the same corrections: a style sheet to remove the logo, the colours and the block under the title, and a script to copy for the tabs.
+The list of highlighted languages is fixed, without GraphQL. All the files, 1.9 MB, are written in each folder with pages. The last release is <code>0.0.7</code>, from 2023.</p>
+</li>
+<li>
+<p><strong>A new project, with the useful parts copied</strong>: the simplest to clean, but the origin of the files and the work of their authors are not visible any more.</p>
+</li>
+<li>
+<p><strong>A fork of spring-asciidoctor-backends</strong>: GitHub shows where it comes from, the history is kept, and the changes of the original project can be compared and taken.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="decision"><a class="anchor" href="#decision"></a>Decision</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Fork spring-asciidoctor-backends, at its commit <code>50554f4</code>. Keep its history, and make the changes in commits on top.</p>
+</div>
+<div class="paragraph">
+<p>Kept: the HTML converter, the style sheet, the scripts, the folding of the code.</p>
+</div>
+<div class="paragraph">
+<p>Removed, because it is specific to Spring or not needed for these sites:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>the name, the logo and the colours of Spring</p>
+</li>
+<li>
+<p>the PDF backend</p>
+</li>
+<li>
+<p>the includes by convention (<code>include-code</code>), the chomp of the code, the rewrite of the anchors, the tabs with the roles <code>primary</code> and <code>secondary</code></p>
+</li>
+<li>
+<p>the build with Gulp and Concourse, replaced by esbuild and GitHub Actions</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Added:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>the title of the site in the banner, and the author, the version and the date in one gray line</p>
+</li>
+<li>
+<p>highlight.js 11 with more languages, see <a href="../architecture.html#highlighting">how it keeps the callouts</a></p>
+</li>
+<li>
+<p>the extension asciidoctor-tabs, in the jar</p>
+</li>
+<li>
+<p>the style sheet and the scripts once per site</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The module, the package and the backend have new names, so nobody confuses it with the original: <code>fr.jmini.asciidoctorj:site-backend</code> and <code>jmini-html</code>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="consequences"><a class="anchor" href="#consequences"></a>Consequences</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>A site needs one dependency, the name of the backend and a title. A correction is made once, for all the sites.</p>
+</li>
+<li>
+<p>This project has to follow the new versions of Asciidoctor. The converter depends on the HTML which Asciidoctor writes, so CI tests several versions of AsciidoctorJ.</p>
+</li>
+<li>
+<p>The changes are not proposed to the original project: they remove what Spring needs. The two diverge, and taking a later change of it is manual work.</p>
+</li>
+<li>
+<p>The license stays Apache 2.0. The files which come from the original project keep their copyright, and say that they were changed.</p>
+</li>
+<li>
+<p>The README says first that this is a fork, without affiliation with Spring.</p>
+</li>
+<li>
+<p>On GitHub, a pull request of a fork targets the original project by default.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div id="footer">
+<div id="footer-text">
+Version 1.0.0<br>
+Last updated 2026-12-28 09:14:05 +0100
+</div>
+</div>
+</div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Asciidoctor 2.0.26">
+<meta name="description" content="A first site, from an empty folder to the published pages">
+<title>User guide</title>
+<link rel="stylesheet" href="css/site.css">
+<script src="js/setup.js"></script><script defer src="js/site.js"></script>
+<link rel="describedby" href="llms.txt">
+</head>
+<body class="article toc2 toc-left"><div id="banner-container" class="container" role="banner">
+  <div id="banner" class="contained" role="banner">
+    <a id="site-title" href="index.html">AsciidoctorJ site backend</a>
+    <button id="toggle-nav" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" aria-label="Site"><ul>
+<li><a href="user-guide.html" class="current" aria-current="page">User guide</a></li>
+<li><a href="features.html">Features</a></li>
+<li><a href="configuration.html">Configuration</a></li>
+<li><a href="spring-style-guide.html">Example</a></li>
+<li><details><summary>Project</summary>
+<ul>
+<li><a href="architecture.html">Architecture</a></li>
+<li><a href="adr/index.html">Decision records</a></li>
+<li><a href="build.html">Build and release</a></li>
+<li><a href="https://github.com/jmini/asciidoctorj-site-backend">GitHub</a></li>
+</ul></details></li>
+</ul></nav>
+    <div id="switch-theme">
+      <input type="checkbox" id="switch-theme-checkbox" />
+      <label for="switch-theme-checkbox">Dark Theme</label>
+    </div>
+  </div>
+</div>
+<div id="tocbar-container" class="container" role="navigation">
+  <div id="tocbar" class="contained" role="navigation">
+    <button id="toggle-toc"></button>
+  </div>
+</div>
+<div id="main-container" class="container">
+  <div id="main" class="contained">
+    <div id="doc" class="doc">
+<div id="header">
+<h1>User guide</h1>
+<div class="details">
+<span id="revnumber">version 1.0.0,</span>
+<span id="revdate">2026-12-28</span>
+</div>
+<div id="toc" class="toc2">
+<div id="toctitle">Table of Contents</div>
+<span id="toc-page-title"><a href="#">User guide</a></span><ul class="sectlevel1">
+<li><a href="#write-two-pages">Write two pages</a></li>
+<li><a href="#set-up-the-build">Set up the build</a></li>
+<li><a href="#convert-the-pages">Convert the pages</a></li>
+<li><a href="#navigation">Add a navigation</a></li>
+<li><a href="#publish-it">Publish it</a></li>
+<li><a href="#next-steps">Next steps</a></li>
+</ul>
+</div>
+</div>
+<div id="content">
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p><a href="https://asciidoctor.org">Asciidoctor</a> converts texts written in <a href="https://docs.asciidoctor.org/asciidoc/latest/syntax-quick-reference/">AsciiDoc</a> to HTML.
+A <em>backend</em> decides how the HTML looks. This one is named <code>jmini-html</code>, and is a library which you add to your build.</p>
+</div>
+<div class="paragraph">
+<p>In this guide you make a small documentation site with two pages and a navigation, then you publish it. You need Java 17 or later, and Gradle or Maven.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="write-two-pages"><a class="anchor" href="#write-two-pages"></a>Write two pages</h2>
+<div class="sectionbody">
+<div class="listingblock">
+<div class="title">docs/index.adoc</div>
+<div class="content">
+<pre class="highlight"><code class="language-asciidoc" data-lang="asciidoc">= My project
+
+What it does, in one sentence.
+
+== Documentation
+
+* xref:guide/install.adoc[Install it]</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="title">docs/guide/install.adoc</div>
+<div class="content">
+<pre class="highlight"><code class="language-asciidoc" data-lang="asciidoc">= Install it
+
+== With a package manager
+
+[source,shell]
+-----
+brew install my-project
+-----</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="set-up-the-build"><a class="anchor" href="#set-up-the-build"></a>Set up the build</h2>
+<div class="sectionbody">
+<div id="tabs-1" class="openblock tabs is-loading">
+<div class="content">
+<div class="ulist tablist">
+<ul>
+<li id="tabs-1-gradle" class="tab">
+<p>Gradle</p>
+</li>
+<li id="tabs-1-maven" class="tab">
+<p>Maven</p>
+</li>
+</ul>
+</div>
+<div id="tabs-1-gradle--panel" class="tabpanel" aria-labelledby="tabs-1-gradle">
+<div class="listingblock">
+<div class="title">build.gradle</div>
+<div class="content">
+<pre class="highlight"><code class="language-groovy" data-lang="groovy">plugins {
+    id 'org.asciidoctor.jvm.convert' version '4.0.5'
+}
+
+repositories {
+    mavenCentral()
+}
+
+configurations {
+    asciidoctorExtensions
+}
+
+dependencies {
+    asciidoctorExtensions 'fr.jmini.asciidoctorj:site-backend:1.0.0'
+}
+
+asciidoctorj {
+    version = '2.5.13'
+}
+
+asciidoctor {
+    configurations 'asciidoctorExtensions'
+    sourceDir = file('docs')
+    baseDirFollowsSourceFile()
+    outputOptions {
+        backends 'jmini-html'
+    }
+    attributes 'site-title': 'My project', 'toc': 'left'
+}</code></pre>
+</div>
+</div>
+</div>
+<div id="tabs-1-maven--panel" class="tabpanel" aria-labelledby="tabs-1-maven">
+<div class="paragraph">
+<p>In the <code>&lt;plugins&gt;</code> of <code>pom.xml</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-xml" data-lang="xml">&lt;plugin&gt;
+  &lt;groupId&gt;org.asciidoctor&lt;/groupId&gt;
+  &lt;artifactId&gt;asciidoctor-maven-plugin&lt;/artifactId&gt;
+  &lt;version&gt;3.2.0&lt;/version&gt;
+  &lt;dependencies&gt;
+    &lt;dependency&gt;
+      &lt;groupId&gt;fr.jmini.asciidoctorj&lt;/groupId&gt;
+      &lt;artifactId&gt;site-backend&lt;/artifactId&gt;
+      &lt;version&gt;1.0.0&lt;/version&gt;
+    &lt;/dependency&gt;
+  &lt;/dependencies&gt;
+  &lt;configuration&gt;
+    &lt;sourceDirectory&gt;docs&lt;/sourceDirectory&gt;
+    &lt;backend&gt;jmini-html&lt;/backend&gt;
+    &lt;preserveDirectories&gt;true&lt;/preserveDirectories&gt;
+    &lt;attributes&gt;
+      &lt;site-title&gt;My project&lt;/site-title&gt;
+      &lt;toc&gt;left&lt;/toc&gt;
+    &lt;/attributes&gt;
+  &lt;/configuration&gt;
+&lt;/plugin&gt;</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p><code>site-title</code> is the title of the site, in the banner at the top of all the pages. <code>toc</code> with the value <code>left</code> shows the <em>left menu</em>: the title and the headings of the page.</p>
+</div>
+<div class="paragraph">
+<p>Do not set <code>source-highlighter</code>, the attribute of Asciidoctor for the colours of the code: here they are added in the page.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="convert-the-pages"><a class="anchor" href="#convert-the-pages"></a>Convert the pages</h2>
+<div class="sectionbody">
+<div id="tabs-2" class="openblock tabs is-loading">
+<div class="content">
+<div class="ulist tablist">
+<ul>
+<li id="tabs-2-gradle" class="tab">
+<p>Gradle</p>
+</li>
+<li id="tabs-2-maven" class="tab">
+<p>Maven</p>
+</li>
+</ul>
+</div>
+<div id="tabs-2-gradle--panel" class="tabpanel" aria-labelledby="tabs-2-gradle">
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-shell" data-lang="shell">./gradlew asciidoctor</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The site is in <code>build/docs/asciidoc</code>.</p>
+</div>
+</div>
+<div id="tabs-2-maven--panel" class="tabpanel" aria-labelledby="tabs-2-maven">
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-shell" data-lang="shell">mvn asciidoctor:process-asciidoc</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The site is in <code>target/generated-docs</code>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>Open <code>index.html</code> in a browser, no server is needed:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>├── index.html
+├── css
+│   └── site.css
+├── guide
+│   └── install.html
+├── img
+└── js</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>With Gradle, the gray line under the title shows the version of the project. If it says <em>version unspecified</em>, add <code>version = '1.0.0'</code> to <code>build.gradle</code>.</p>
+</div>
+<div id="maven-subfolder" class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>With Maven, add <code>:site-root: ..</code> under the title of <code>install.adoc</code>, because this page is in a subfolder and Maven does not tell it to the backend:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-asciidoc" data-lang="asciidoc">= Install it
+:site-root: ..</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Without it, the page has its own copy of the folders <code>css</code>, <code>img</code> and <code>js</code>, and the build stops once the site has a navigation. With Gradle there is nothing to do.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="navigation"><a class="anchor" href="#navigation"></a>Add a navigation</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>With several pages, a <em>navigation</em> helps to go from one to the other. It is a list of links in a file, and is in the banner of all the pages:</p>
+</div>
+<div class="listingblock">
+<div class="title">docs/_nav.adoc</div>
+<div class="content">
+<pre class="highlight"><code class="language-asciidoc" data-lang="asciidoc">* xref:guide/install.adoc[Install it]
+* Project
+** https://github.com/me/my-project[GitHub]
+** https://github.com/me/my-project/issues[Issues]</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><em>Project</em> is a group: a click on it shows its two links. The <code>_</code> at the start of the name says that this file is not a page.</p>
+</div>
+<div class="paragraph">
+<p>Give the path of the file, from the folder of the sources, with the attribute <code>site-nav</code>:</p>
+</div>
+<div id="tabs-3" class="openblock tabs is-loading">
+<div class="content">
+<div class="ulist tablist">
+<ul>
+<li id="tabs-3-gradle" class="tab">
+<p>Gradle</p>
+</li>
+<li id="tabs-3-maven" class="tab">
+<p>Maven</p>
+</li>
+</ul>
+</div>
+<div id="tabs-3-gradle--panel" class="tabpanel" aria-labelledby="tabs-3-gradle">
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-groovy" data-lang="groovy">attributes 'site-title': 'My project', 'site-nav': '_nav.adoc', 'toc': 'left'</code></pre>
+</div>
+</div>
+</div>
+<div id="tabs-3-maven--panel" class="tabpanel" aria-labelledby="tabs-3-maven">
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-xml" data-lang="xml">&lt;attributes&gt;
+  &lt;site-title&gt;My project&lt;/site-title&gt;
+  &lt;site-nav&gt;_nav.adoc&lt;/site-nav&gt;
+  &lt;toc&gt;left&lt;/toc&gt;
+&lt;/attributes&gt;</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>Convert the pages again. The site also has two new files, <code>llms.txt</code> and <code>llms-full.txt</code>: they are <a href="configuration.html#llms">for coding agents</a>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="publish-it"><a class="anchor" href="#publish-it"></a>Publish it</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The site is a folder of static files: any web server can publish it. With <a href="https://pages.github.com">GitHub Pages</a>, the branch <code>gh-pages</code> often contains it.
+The Gradle plugin <a href="https://github.com/ajoberstar/gradle-git-publish">gradle-git-publish</a> updates this branch.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="next-steps"><a class="anchor" href="#next-steps"></a>Next steps</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><a href="features.html">Features</a>: what a page can contain, with tabs, callouts and folded code</p>
+</li>
+<li>
+<p><a href="configuration.html">Configuration</a>: all the attributes, the rules of the navigation, and how to change the colours</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div id="footer">
+<div id="footer-text">
+Version 1.0.0<br>
+Last updated 2026-12-28 09:14:04 +0100
+</div>
+</div>
+<script src="js/asciidoctor-tabs.js"></script>
+</div>
+  </div>
+</div>
+</body>
+</html>

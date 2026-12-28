@@ -1,0 +1,20 @@
+# AsciidoctorJ site backend
+
+> An HTML backend of Asciidoctor for documentation sites
+
+The text of the pages in one file, in AsciiDoc: [llms-full.txt](llms-full.txt)
+
+## Pages
+
+- [AsciidoctorJ site backend](index.html): An HTML backend of Asciidoctor for documentation sites
+- [User guide](user-guide.html): A first site, from an empty folder to the published pages
+- [Features](features.html): What a page can contain, with its source
+- [Configuration](configuration.html): The attributes, the navigation, the files for coding agents and the colours
+- [Example](spring-style-guide.html): A long page, the style guide of the Spring documentation
+
+## Project
+
+- [Architecture](architecture.html): How a page is made, and what is in the jar
+- [Decision records](adr/index.html): Why the project is built this way
+- [Build and release](build.html): How to build, test and release the library
+- [GitHub](https://github.com/jmini/asciidoctorj-site-backend)

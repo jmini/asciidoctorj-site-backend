@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Asciidoctor 2.0.26">
+<title>3. Semantic versioning</title>
+<link rel="stylesheet" href="../css/site.css">
+<script src="../js/setup.js"></script><script defer src="../js/site.js"></script>
+<link rel="describedby" href="../llms.txt">
+</head>
+<body class="article toc2 toc-left"><div id="banner-container" class="container" role="banner">
+  <div id="banner" class="contained" role="banner">
+    <a id="site-title" href="../index.html">AsciidoctorJ site backend</a>
+    <button id="toggle-nav" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" aria-label="Site"><ul>
+<li><a href="../user-guide.html">User guide</a></li>
+<li><a href="../features.html">Features</a></li>
+<li><a href="../configuration.html">Configuration</a></li>
+<li><a href="../spring-style-guide.html">Example</a></li>
+<li><details><summary class="current">Project</summary>
+<ul>
+<li><a href="../architecture.html">Architecture</a></li>
+<li><a href="../adr/index.html" class="current" aria-current="true">Decision records</a></li>
+<li><a href="../build.html">Build and release</a></li>
+<li><a href="https://github.com/jmini/asciidoctorj-site-backend">GitHub</a></li>
+</ul></details></li>
+</ul></nav>
+    <div id="switch-theme">
+      <input type="checkbox" id="switch-theme-checkbox" />
+      <label for="switch-theme-checkbox">Dark Theme</label>
+    </div>
+  </div>
+</div>
+<div id="tocbar-container" class="container" role="navigation">
+  <div id="tocbar" class="contained" role="navigation">
+    <button id="toggle-toc"></button>
+  </div>
+</div>
+<div id="main-container" class="container">
+  <div id="main" class="contained">
+    <div id="doc" class="doc">
+<div id="header">
+<h1>3. Semantic versioning</h1>
+<div class="details">
+<span id="revnumber">version 1.0.0,</span>
+<span id="revdate">2026-12-28</span>
+</div>
+<div id="toc" class="toc2">
+<div id="toctitle">Table of Contents</div>
+<span id="toc-page-title"><a href="#">3. Semantic versioning</a></span><ul class="sectlevel1">
+<li><a href="#context">Context</a></li>
+<li><a href="#decision">Decision</a></li>
+<li><a href="#consequences">Consequences</a></li>
+</ul>
+</div>
+</div>
+<div id="content">
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p><a href="../index.html">AsciidoctorJ site backend</a> is a <em>backend</em> of <a href="https://asciidoctor.org">Asciidoctor</a> for documentation sites: it decides how the HTML made from texts in AsciiDoc looks. It is a fork of <a href="https://github.com/spring-io/spring-asciidoctor-backends">spring-asciidoctor-backends</a>, the backend of the Spring documentation, named <em>the original project</em> here.</p>
+</div>
+<div class="paragraph">
+<p><strong>Status:</strong> accepted<br>
+<strong>Date:</strong> 2026-12-26</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="context"><a class="anchor" href="#context"></a>Context</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The original project has versions <code>0.0.x</code>, the last one is <code>0.0.7</code>. They do not say if an update can break a site.</p>
+</div>
+<div class="paragraph">
+<p>A site does not call the code of this library. It depends on the name of the backend, on the attributes, and on the syntax for the pages. Some sites also change the colours with the CSS
+variables. And the look can change with any version, also when nothing is broken.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="decision"><a class="anchor" href="#decision"></a>Decision</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The versions follow <a href="https://semver.org">Semantic Versioning 2.0.0</a>. The first one is <code>1.0.0</code>: the numbers of the original project are not continued, because the name of the library is another one.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 80%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Version</th>
+<th class="tableblock halign-left valign-top">What can change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Major</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A site has to change something: its build, its pages or its own styles. A newer minimum version of Java or AsciidoctorJ is also a major version</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Minor</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">New features, attributes and languages. The look can change</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Patch</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Corrections. The look only changes where it was wrong</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The public API is what the <a href="../user-guide.html">user guide</a>, the <a href="../configuration.html">configuration</a> and the <a href="../features.html">features</a> describe:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>the coordinates of the library and the name of the backend</p>
+</li>
+<li>
+<p>the attributes, with their default values</p>
+</li>
+<li>
+<p>the syntax for the pages: <code>@fold:on</code>, <code>[tabs]</code>, &#8230;&#8203;</p>
+</li>
+<li>
+<p>the CSS variables of <code>settings.css</code> and <code>settings-dark.css</code>, and the selector <code>html.dark-theme</code>, to change them for the dark mode</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The Java and Ruby classes, the elements and the other classes of the HTML, and the names of the files in <code>css</code>, <code>js</code> and <code>img</code> are not part of it.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="consequences"><a class="anchor" href="#consequences"></a>Consequences</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Renaming a CSS variable or the class <code>dark-theme</code>, or removing a language needs a major version.</p>
+</li>
+<li>
+<p>A site which changes the look with other classes of the HTML can break with a minor version.</p>
+</li>
+<li>
+<p>A new version of highlight.js or asciidoctor-tabs is judged by its effect on a site, not by its own number.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div id="footer">
+<div id="footer-text">
+Version 1.0.0<br>
+Last updated 2026-12-28 09:53:39 +0100
+</div>
+</div>
+</div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Asciidoctor 2.0.26">
+<meta name="description" content="An HTML backend of Asciidoctor for documentation sites">
+<title>AsciidoctorJ site backend</title>
+<link rel="stylesheet" href="css/site.css">
+<script src="js/setup.js"></script><script defer src="js/site.js"></script>
+<link rel="describedby" href="llms.txt">
+</head>
+<body class="article toc2 toc-left"><div id="banner-container" class="container" role="banner">
+  <div id="banner" class="contained" role="banner">
+    <a id="site-title" href="index.html">AsciidoctorJ site backend</a>
+    <button id="toggle-nav" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" aria-label="Site"><ul>
+<li><a href="user-guide.html">User guide</a></li>
+<li><a href="features.html">Features</a></li>
+<li><a href="configuration.html">Configuration</a></li>
+<li><a href="spring-style-guide.html">Example</a></li>
+<li><details><summary>Project</summary>
+<ul>
+<li><a href="architecture.html">Architecture</a></li>
+<li><a href="adr/index.html">Decision records</a></li>
+<li><a href="build.html">Build and release</a></li>
+<li><a href="https://github.com/jmini/asciidoctorj-site-backend">GitHub</a></li>
+</ul></details></li>
+</ul></nav>
+    <div id="switch-theme">
+      <input type="checkbox" id="switch-theme-checkbox" />
+      <label for="switch-theme-checkbox">Dark Theme</label>
+    </div>
+  </div>
+</div>
+<div id="tocbar-container" class="container" role="navigation">
+  <div id="tocbar" class="contained" role="navigation">
+    <button id="toggle-toc"></button>
+  </div>
+</div>
+<div id="main-container" class="container">
+  <div id="main" class="contained">
+    <div id="doc" class="doc">
+<div id="header">
+<h1>AsciidoctorJ site backend</h1>
+<div class="details">
+<span id="revnumber">version 1.0.0,</span>
+<span id="revdate">2026-12-28</span>
+</div>
+<div id="toc" class="toc2">
+<div id="toctitle">Table of Contents</div>
+<span id="toc-page-title"><a href="#">AsciidoctorJ site backend</a></span><ul class="sectlevel1">
+<li><a href="#documentation">Documentation</a></li>
+<li><a href="#alternatives">When to use something else</a></li>
+<li><a href="#differences">Differences with the project of Spring</a></li>
+<li><a href="#get-in-touch">Get in touch</a></li>
+<li><a href="#license">License</a></li>
+</ul>
+</div>
+</div>
+<div id="content">
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p><a href="https://asciidoctor.org">Asciidoctor</a> converts texts written in <a href="https://docs.asciidoctor.org/asciidoc/latest/syntax-quick-reference/">AsciiDoc</a> to HTML, and a <em>backend</em> decides how this HTML looks.
+This project is a backend for documentation sites, named <code>jmini-html</code>. It is a library for <a href="https://github.com/asciidoctor/asciidoctorj">AsciidoctorJ</a>, the Asciidoctor of the Gradle and Maven plugins.</p>
+</div>
+<div class="paragraph">
+<p>For example, you write this text, with a tab for each build tool:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-asciidoc" data-lang="asciidoc">[tabs]
+====
+Gradle::
++
+[source,shell]
+-----
+./gradlew build # &lt;1&gt;
+-----
+
+Maven::
++
+[source,shell]
+-----
+mvn verify # &lt;1&gt;
+-----
+====
+&lt;1&gt; Runs the tests too</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The page shows:</p>
+</div>
+<div id="tabs-1" class="openblock tabs is-loading">
+<div class="content">
+<div class="ulist tablist">
+<ul>
+<li id="tabs-1-gradle" class="tab">
+<p>Gradle</p>
+</li>
+<li id="tabs-1-maven" class="tab">
+<p>Maven</p>
+</li>
+</ul>
+</div>
+<div id="tabs-1-gradle--panel" class="tabpanel" aria-labelledby="tabs-1-gradle">
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-shell" data-lang="shell">./gradlew build <i class="conum" data-value="1"></i><b>(1)</b></code></pre>
+</div>
+</div>
+</div>
+<div id="tabs-1-maven--panel" class="tabpanel" aria-labelledby="tabs-1-maven">
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-shell" data-lang="shell">mvn verify <i class="conum" data-value="1"></i><b>(1)</b></code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="colist arabic">
+<table>
+<tr>
+<td><i class="conum" data-value="1"></i><b>1</b></td>
+<td>Runs the tests too</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>The output is static: HTML files with one style sheet and a few scripts. A site has</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>a dark mode, which follows the setting of the system and can be switched</p>
+</li>
+<li>
+<p>a navigation on all the pages, from a list in a file</p>
+</li>
+<li>
+<p>with a navigation, the files <code>llms.txt</code> and <code>llms-full.txt</code>, for coding agents</p>
+</li>
+<li>
+<p>a left menu with the title and the headings, which follows the page, and a layout for small screens</p>
+</li>
+<li>
+<p>colours for the code, a button to copy it, and parts which can be folded</p>
+</li>
+<li>
+<p>tabs, with the block <code>[tabs]</code> of <a href="https://github.com/asciidoctor/asciidoctor-tabs">asciidoctor-tabs</a></p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>This site is made with it.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+This is a fork of <a href="https://github.com/spring-io/spring-asciidoctor-backends">spring-asciidoctor-backends</a>, the backend of the Spring documentation. Most of the style sheet, the scripts and the converter come from there.
+This project has no affiliation with Spring, and is not supported by its team. <a href="#differences">What is different</a>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="documentation"><a class="anchor" href="#documentation"></a>Documentation</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Start here:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="user-guide.html">User guide</a>: a first site, from an empty folder to the published pages</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>To decide if it is for you:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#alternatives">When to use something else</a></p>
+</li>
+<li>
+<p><a href="spring-style-guide.html">Example</a>: a long page, the style guide of the Spring documentation</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Then, when you need it:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="features.html">Features</a>: what a page can contain, with its source</p>
+</li>
+<li>
+<p><a href="configuration.html">Configuration</a>: the attributes, the navigation, the files for coding agents and the colours</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>To work on this project:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="architecture.html">Architecture</a>: how a page is made, and what is in the jar</p>
+</li>
+<li>
+<p><a href="adr/index.html">Architecture decision records</a>: why it is built this way</p>
+</li>
+<li>
+<p><a href="build.html">Build and release</a>: how to build, test and release the library</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="alternatives"><a class="anchor" href="#alternatives"></a>When to use something else</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This backend is for small sites. Other solutions are better in these cases:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Many pages</strong>: the navigation has room for about six entries and two levels, and there is no search. <a href="https://antora.org">Antora</a> makes large sites, with the pages on the left and the headings on the right.</p>
+</li>
+<li>
+<p><strong>Only other colours</strong>: a style sheet is enough, for example one of <a href="https://github.com/darshandsoni/asciidoctor-skins">asciidoctor-skins</a>. It does not add a button to copy the code, or a switch for the dark mode.</p>
+</li>
+<li>
+<p><strong>A PDF</strong>: this backend only writes HTML. See <a href="https://docs.asciidoctor.org/pdf-converter/latest/">Asciidoctor PDF</a>.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The reasons for a fork are in the record <a href="adr/0002-fork-the-spring-backend.html">Fork the backend of Spring</a>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="differences"><a class="anchor" href="#differences"></a>Differences with the project of Spring</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Compared to spring-asciidoctor-backends, the original project:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>No branding: the title of the site in the banner, other colours, no images.</p>
+</li>
+<li>
+<p>A navigation in the banner, from a file.</p>
+</li>
+<li>
+<p>The files <code>llms.txt</code> and <code>llms-full.txt</code>, for coding agents.</p>
+</li>
+<li>
+<p>The author, the version and the date are one gray line.</p>
+</li>
+<li>
+<p>The style sheet and the scripts are written once per site, not in each folder.</p>
+</li>
+<li>
+<p>highlight.js 11, with more languages, for example GraphQL. A block without a language has no colours.</p>
+</li>
+<li>
+<p>The extension asciidoctor-tabs is in the jar. The tabs with the roles <code>primary</code> and <code>secondary</code> are removed.</p>
+</li>
+<li>
+<p>The images have a white background in the dark mode, for the diagrams.</p>
+</li>
+<li>
+<p>No PDF backend.</p>
+</li>
+<li>
+<p>Removed: the macro <code>include-code</code>, which finds the file of an example from the ID of the section, the <em>chomp</em>, which removes parts of the code, and the rewrite of the anchors, for the links to a heading whose anchor changed.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="get-in-touch"><a class="anchor" href="#get-in-touch"></a>Get in touch</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><a href="https://github.com/jmini/asciidoctorj-site-backend/issues">Issue tracker</a>, for a question or a problem</p>
+</li>
+<li>
+<p><a href="https://github.com/jmini/asciidoctorj-site-backend">GitHub project</a></p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-tip" title="Tip"></i>
+</td>
+<td class="content">
+Do you want to improve this page? Please <a href="https://github.com/jmini/asciidoctorj-site-backend/edit/main/docs/index.adoc">edit it on GitHub</a>.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="license"><a class="anchor" href="#license"></a>License</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><a href="http://www.apache.org/licenses/LICENSE-2.0">Apache 2.0 License</a>, as the original project. The copyright of its authors is in the files which come from it.</p>
+</div>
+<div class="paragraph">
+<p>These parts have another license:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The style of the content (<code>asciidoctor.css</code>) comes from the <a href="https://gitlab.com/antora/antora-ui-default">default UI of Antora</a>: <a href="https://mozilla.org/MPL/2.0/">MPL 2.0</a></p>
+</li>
+<li>
+<p><a href="https://highlightjs.org">highlight.js</a>: BSD 3-Clause</p>
+</li>
+<li>
+<p><a href="https://github.com/asciidoctor/asciidoctor-tabs">asciidoctor-tabs</a>, <a href="https://github.com/asciidoctor/asciidoctor-reducer">asciidoctor-reducer</a> and <a href="https://primer.style/octicons/">Octicons</a>: MIT</p>
+</li>
+<li>
+<p><a href="https://fontawesome.com/v4/">Font Awesome 4.7</a>: SIL OFL 1.1 for the font, MIT for the style sheet</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div id="footer">
+<div id="footer-text">
+Version 1.0.0<br>
+Last updated 2026-12-28 09:14:04 +0100
+</div>
+</div>
+<script src="js/asciidoctor-tabs.js"></script>
+</div>
+  </div>
+</div>
+</body>
+</html>

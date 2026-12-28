@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Asciidoctor 2.0.26">
+<meta name="description" content="The attributes, the navigation, the files for coding agents and the colours">
+<title>Configuration</title>
+<link rel="stylesheet" href="css/site.css">
+<script src="js/setup.js"></script><script defer src="js/site.js"></script>
+<link rel="describedby" href="llms.txt">
+</head>
+<body class="article toc2 toc-left"><div id="banner-container" class="container" role="banner">
+  <div id="banner" class="contained" role="banner">
+    <a id="site-title" href="index.html">AsciidoctorJ site backend</a>
+    <button id="toggle-nav" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" aria-label="Site"><ul>
+<li><a href="user-guide.html">User guide</a></li>
+<li><a href="features.html">Features</a></li>
+<li><a href="configuration.html" class="current" aria-current="page">Configuration</a></li>
+<li><a href="spring-style-guide.html">Example</a></li>
+<li><details><summary>Project</summary>
+<ul>
+<li><a href="architecture.html">Architecture</a></li>
+<li><a href="adr/index.html">Decision records</a></li>
+<li><a href="build.html">Build and release</a></li>
+<li><a href="https://github.com/jmini/asciidoctorj-site-backend">GitHub</a></li>
+</ul></details></li>
+</ul></nav>
+    <div id="switch-theme">
+      <input type="checkbox" id="switch-theme-checkbox" />
+      <label for="switch-theme-checkbox">Dark Theme</label>
+    </div>
+  </div>
+</div>
+<div id="tocbar-container" class="container" role="navigation">
+  <div id="tocbar" class="contained" role="navigation">
+    <button id="toggle-toc"></button>
+  </div>
+</div>
+<div id="main-container" class="container">
+  <div id="main" class="contained">
+    <div id="doc" class="doc">
+<div id="header">
+<h1>Configuration</h1>
+<div class="details">
+<span id="revnumber">version 1.0.0,</span>
+<span id="revdate">2026-12-28</span>
+</div>
+<div id="toc" class="toc2">
+<div id="toctitle">Table of Contents</div>
+<span id="toc-page-title"><a href="#">Configuration</a></span><ul class="sectlevel1">
+<li><a href="#attributes">Attributes</a></li>
+<li><a href="#site-root">Pages in a subfolder</a></li>
+<li><a href="#navigation">Navigation</a></li>
+<li><a href="#llms">For coding agents</a></li>
+<li><a href="#colours">Colours</a></li>
+</ul>
+</div>
+</div>
+<div id="content">
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p><code>jmini-html</code> is a <em>backend</em> of <a href="https://asciidoctor.org">Asciidoctor</a> for documentation sites: it decides how the HTML made from your texts in AsciiDoc looks.
+You configure it with <em>attributes</em>, the named values of Asciidoctor, in your Gradle or Maven build. This page is the reference of what you can set. To make a first site, read the <a href="user-guide.html">user guide</a>.</p>
+</div>
+<div class="paragraph">
+<p>For example, a site with a title, a navigation and the left menu:</p>
+</div>
+<div id="tabs-1" class="openblock tabs is-loading">
+<div class="content">
+<div class="ulist tablist">
+<ul>
+<li id="tabs-1-gradle" class="tab">
+<p>Gradle</p>
+</li>
+<li id="tabs-1-maven" class="tab">
+<p>Maven</p>
+</li>
+</ul>
+</div>
+<div id="tabs-1-gradle--panel" class="tabpanel" aria-labelledby="tabs-1-gradle">
+<div class="listingblock">
+<div class="title">build.gradle</div>
+<div class="content">
+<pre class="highlight"><code class="language-groovy" data-lang="groovy">asciidoctor {
+    attributes 'site-title': 'My project', 'site-nav': '_nav.adoc', 'toc': 'left'
+}</code></pre>
+</div>
+</div>
+</div>
+<div id="tabs-1-maven--panel" class="tabpanel" aria-labelledby="tabs-1-maven">
+<div class="listingblock">
+<div class="title">pom.xml, in the configuration of asciidoctor-maven-plugin</div>
+<div class="content">
+<pre class="highlight"><code class="language-xml" data-lang="xml">&lt;attributes&gt;
+  &lt;site-title&gt;My project&lt;/site-title&gt;
+  &lt;site-nav&gt;_nav.adoc&lt;/site-nav&gt;
+  &lt;toc&gt;left&lt;/toc&gt;
+&lt;/attributes&gt;</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>An attribute can also be set for one page, under its title:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-asciidoc" data-lang="asciidoc">= Install it
+:fold: none</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="attributes"><a class="anchor" href="#attributes"></a>Attributes</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Attribute</th>
+<th class="tableblock halign-left valign-top">Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>site-title</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The title in the banner, with a link to the <code>index.html</code> of the site. Without it, the banner has no title.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>toc</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">From Asciidoctor. <code>left</code> shows the <em>left menu</em>: the title and the headings of the page.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>index-link</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The target of the link <em>Back to index</em>, above the left menu of all the pages which are not named <code>index</code>. The default is <code>index.html</code>. There is no such link with a navigation.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>fold</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">What is folded in the code: <code>imports</code>, <code>tags</code>, <code>all</code> or <code>none</code>. The default is <code>all</code>. See the <a href="features.html#folded-parts">folded parts</a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>site-root</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The path from a page to the folder of the site, see <a href="#site-root">Pages in a subfolder</a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>site-nav</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The path of the file with the <a href="#navigation">navigation</a>, from the folder of the sources. Without it, there is no navigation.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>llms-pages</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The pages of <code>llms.txt</code>, see <a href="#llms">For coding agents</a>. The default is the home page and all the navigation. Empty: no file.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>llms-full-pages</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The pages of <code>llms-full.txt</code>, with the same syntax and the same default.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="site-root"><a class="anchor" href="#site-root"></a>Pages in a subfolder</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The style sheet and the scripts are written once, in the folders <code>css</code>, <code>img</code> and <code>js</code> of the site. A page in a subfolder needs the path to them, which is the attribute <code>site-root</code>.</p>
+</div>
+<div class="paragraph">
+<p>The Gradle plugin gives this path, there is nothing to do. With Maven or another tool, set it under the title of the page: <code>..</code> in a subfolder, <code>../..</code> one level deeper.</p>
+</div>
+<div class="listingblock">
+<div class="title">docs/guide/install.adoc</div>
+<div class="content">
+<pre class="highlight"><code class="language-asciidoc" data-lang="asciidoc">= Install it
+:site-root: ..</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Without it, the page has its own copy of the three folders. If the site has a navigation, the build stops, and the message gives the line to add.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="navigation"><a class="anchor" href="#navigation"></a>Navigation</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The <em>navigation</em> is a list of links in the banner of all the pages. It is a file, given by <code>site-nav</code>:</p>
+</div>
+<div class="listingblock">
+<div class="title">docs/_nav.adoc</div>
+<div class="content">
+<pre class="highlight"><code class="language-asciidoc" data-lang="asciidoc">* xref:guide/install.adoc[Install it] <i class="conum" data-value="1"></i><b>(1)</b>
+* Project <i class="conum" data-value="2"></i><b>(2)</b>
+** xref:adr/index.adoc[Decisions]
+** https://github.com/me/my-project[GitHub]</code></pre>
+</div>
+</div>
+<div class="colist arabic">
+<table>
+<tr>
+<td><i class="conum" data-value="1"></i><b>1</b></td>
+<td>A link, to a page or to another site</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="2"></i><b>2</b></td>
+<td>A group: a click on it shows its links. It can not be a link itself</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>The rules of this file:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>There are at most two levels, and room for about six entries in the banner.</p>
+</li>
+<li>
+<p>A mistake stops the build: a link to a page which does not exist, an entry which is neither a link nor a group, a third level.</p>
+</li>
+<li>
+<p>The entry of the current page is highlighted. For a page which is not in the list, it is the <code>index</code> page of its folder, if this one is in the list.</p>
+</li>
+<li>
+<p>The file only knows the attributes of the build, not the ones of a page.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="llms"><a class="anchor" href="#llms"></a>For coding agents</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A site with a navigation also has two files for the programs which read it, such as coding agents:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>llms.txt</code>, in the format of <a href="https://llmstxt.org">llmstxt.org</a>: the title, a summary, and the links to the home page and the pages of the navigation. All the pages tell where it is.</p>
+</li>
+<li>
+<p><code>llms-full.txt</code>: the text of these pages in one file. It is in AsciiDoc, with the content of its includes.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>There is nothing to configure. They are written with the home page, <code>index.adoc</code> in the folder of the sources. The summary is its attribute <code>description</code>, or else its first paragraph.
+To say more about a page in the list, add a description under its title:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-asciidoc" data-lang="asciidoc">= Install it
+:description: The dependencies for Gradle and Maven</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The attributes <code>llms-pages</code> and <code>llms-full-pages</code> choose the pages of each file. Here <code>Project</code> is a group of the navigation, <code>Install it</code> is another entry of the navigation, and <code>reference</code> is a folder:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 60%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Value</th>
+<th class="tableblock halign-left valign-top">Pages</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>!Project</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">All, without this entry of the navigation and its links</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>!Project, reference/*.adoc</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The same, and all the pages of a folder. They do not need to be in the navigation</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Install it, index.adoc</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Only these ones, in this order</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">empty</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None: the file is not written</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>A name which does not exist stops the build.</p>
+</div>
+<div class="paragraph">
+<p>For example, to keep the pages about the development of the project out of the text:</p>
+</div>
+<div class="listingblock">
+<div class="title">build.gradle</div>
+<div class="content">
+<pre class="highlight"><code class="language-groovy" data-lang="groovy">attributes 'site-title': 'My project', 'site-nav': '_nav.adoc', 'toc': 'left',
+           'llms-full-pages': '!Project'</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="colours"><a class="anchor" href="#colours"></a>Colours</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The colours are CSS variables. To change them, use a <a href="https://docs.asciidoctor.org/asciidoctor/latest/docinfo/">docinfo file</a>: Asciidoctor adds it to the head of the pages, after the style sheet.
+For example, to change the colour of the links in the light and in the dark mode:</p>
+</div>
+<div class="listingblock">
+<div class="title">docs/docinfo.html</div>
+<div class="content">
+<pre class="highlight"><code class="language-html" data-lang="html">&lt;style&gt;
+:root { --link-font-color: #a03060; }
+html.dark-theme { --link-font-color: #f0a0c0; }
+&lt;/style&gt;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Two attributes of Asciidoctor are needed: <code>docinfo</code> with the value <code>shared</code>, and <code>docinfodir</code>, the absolute path of the folder with this file, for the pages in a subfolder:</p>
+</div>
+<div class="listingblock">
+<div class="title">build.gradle</div>
+<div class="content">
+<pre class="highlight"><code class="language-groovy" data-lang="groovy">attributes 'site-title': 'My project', 'toc': 'left',
+           'docinfo': 'shared', 'docinfodir': file('docs').absolutePath</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The variables are in <a href="https://github.com/jmini/asciidoctorj-site-backend/blob/main/src/main/css/settings.css">settings.css</a>
+and <a href="https://github.com/jmini/asciidoctorj-site-backend/blob/main/src/main/css/settings-dark.css">settings-dark.css</a>.</p>
+</div>
+<div class="paragraph">
+<p>Only the variables and the selector <code>html.dark-theme</code> are stable. The other classes of the HTML can change with a minor version, see the <a href="adr/0003-semantic-versioning.html">rules of the versions</a>.</p>
+</div>
+</div>
+</div>
+</div>
+<div id="footer">
+<div id="footer-text">
+Version 1.0.0<br>
+Last updated 2026-12-28 09:53:39 +0100
+</div>
+</div>
+<script src="js/asciidoctor-tabs.js"></script>
+</div>
+  </div>
+</div>
+</body>
+</html>

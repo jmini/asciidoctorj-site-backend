@@ -1,0 +1,776 @@
+// Page: index.html
+:gh-repo-name: asciidoctorj-site-backend
+:gh-repo-owner: jmini
+:github-readme: ../README.adoc
+
+:gh-repo-owner: jmini
+:gh-repo-name: asciidoctorj-site-backend
+:project-name: AsciidoctorJ site backend
+:git-branch: main
+:license: http://www.apache.org/licenses/LICENSE-2.0
+:license-name: Apache 2.0 License
+
+:git-repository: {gh-repo-owner}/{gh-repo-name}
+:homepage: https://{gh-repo-owner}.github.io/{gh-repo-name}/
+:issues: https://github.com/{git-repository}/issues
+:upstream: https://github.com/spring-io/spring-asciidoctor-backends
+
+:projectpage: https://github.com/{gh-repo-owner}/{gh-repo-name}
+:description: An HTML backend of Asciidoctor for documentation sites
+
+= {project-name}
+
+https://asciidoctor.org[Asciidoctor] converts texts written in https://docs.asciidoctor.org/asciidoc/latest/syntax-quick-reference/[AsciiDoc] to HTML, and a _backend_ decides how this HTML looks.
+This project is a backend for documentation sites, named `jmini-html`. It is a library for https://github.com/asciidoctor/asciidoctorj[AsciidoctorJ], the Asciidoctor of the Gradle and Maven plugins.
+
+For example, you write this text, with a tab for each build tool:
+
+[source,asciidoc,subs="specialcharacters"]
+----
+[tabs]
+====
+Gradle::
++
+[source,shell]
+-----
+./gradlew build # <1>
+-----
+
+Maven::
++
+[source,shell]
+-----
+mvn verify # <1>
+-----
+====
+<1> Runs the tests too
+----
+
+The page shows:
+
+[tabs]
+====
+Gradle::
++
+[source,shell]
+-----
+./gradlew build # <1>
+-----
+
+Maven::
++
+[source,shell]
+-----
+mvn verify # <1>
+-----
+====
+<1> Runs the tests too
+
+The output is static: HTML files with one style sheet and a few scripts. A site has
+
+* a dark mode, which follows the setting of the system and can be switched
+* a navigation on all the pages, from a list in a file
+* with a navigation, the files `llms.txt` and `llms-full.txt`, for coding agents
+* a left menu with the title and the headings, which follows the page, and a layout for small screens
+* colours for the code, a button to copy it, and parts which can be folded
+* tabs, with the block `[tabs]` of https://github.com/asciidoctor/asciidoctor-tabs[asciidoctor-tabs]
+
+This site is made with it.
+
+NOTE: This is a fork of {upstream}[spring-asciidoctor-backends], the backend of the Spring documentation. Most of the style sheet, the scripts and the converter come from there.
+This project has no affiliation with Spring, and is not supported by its team. <<differences,What is different>>
+
+== Documentation
+
+Start here:
+
+* xref:user-guide.adoc[User guide]: a first site, from an empty folder to the published pages
+
+To decide if it is for you:
+
+* <<alternatives,When to use something else>>
+* xref:spring-style-guide.adoc[Example]: a long page, the style guide of the Spring documentation
+
+Then, when you need it:
+
+* xref:features.adoc[Features]: what a page can contain, with its source
+* xref:configuration.adoc[Configuration]: the attributes, the navigation, the files for coding agents and the colours
+
+To work on this project:
+
+* xref:architecture.adoc[Architecture]: how a page is made, and what is in the jar
+* xref:adr/index.adoc[Architecture decision records]: why it is built this way
+* xref:build.adoc[Build and release]: how to build, test and release the library
+
+[#alternatives]
+== When to use something else
+
+This backend is for small sites. Other solutions are better in these cases:
+
+* **Many pages**: the navigation has room for about six entries and two levels, and there is no search. https://antora.org[Antora] makes large sites, with the pages on the left and the headings on the right.
+* **Only other colours**: a style sheet is enough, for example one of https://github.com/darshandsoni/asciidoctor-skins[asciidoctor-skins]. It does not add a button to copy the code, or a switch for the dark mode.
+* **A PDF**: this backend only writes HTML. See https://docs.asciidoctor.org/pdf-converter/latest/[Asciidoctor PDF].
+
+The reasons for a fork are in the record xref:adr/0002-fork-the-spring-backend.adoc[Fork the backend of Spring].
+
+[#differences]
+== Differences with the project of Spring
+
+Compared to spring-asciidoctor-backends, the original project:
+
+* No branding: the title of the site in the banner, other colours, no images.
+* A navigation in the banner, from a file.
+* The files `llms.txt` and `llms-full.txt`, for coding agents.
+* The author, the version and the date are one gray line.
+* The style sheet and the scripts are written once per site, not in each folder.
+* highlight.js 11, with more languages, for example GraphQL. A block without a language has no colours.
+* The extension asciidoctor-tabs is in the jar. The tabs with the roles `primary` and `secondary` are removed.
+* The images have a white background in the dark mode, for the diagrams.
+* No PDF backend.
+* Removed: the macro `include-code`, which finds the file of an example from the ID of the section, the _chomp_, which removes parts of the code, and the rewrite of the anchors, for the links to a heading whose anchor changed.
+
+== Get in touch
+
+* link:{issues}[Issue tracker], for a question or a problem
+* link:{projectpage}[GitHub project]
+
+TIP: Do you want to improve this page? Please git-link:self[edit it on GitHub, edit].
+
+== License
+
+link:{license}[{license-name}], as the original project. The copyright of its authors is in the files which come from it.
+
+These parts have another license:
+
+* The style of the content (`asciidoctor.css`) comes from the https://gitlab.com/antora/antora-ui-default[default UI of Antora]: https://mozilla.org/MPL/2.0/[MPL 2.0]
+* https://highlightjs.org[highlight.js]: BSD 3-Clause
+* https://github.com/asciidoctor/asciidoctor-tabs[asciidoctor-tabs], https://github.com/asciidoctor/asciidoctor-reducer[asciidoctor-reducer] and https://primer.style/octicons/[Octicons]: MIT
+* https://fontawesome.com/v4/[Font Awesome 4.7]: SIL OFL 1.1 for the font, MIT for the style sheet
+
+// Page: user-guide.html
+= User guide
+:description: A first site, from an empty folder to the published pages
+
+https://asciidoctor.org[Asciidoctor] converts texts written in https://docs.asciidoctor.org/asciidoc/latest/syntax-quick-reference/[AsciiDoc] to HTML.
+A _backend_ decides how the HTML looks. This one is named `jmini-html`, and is a library which you add to your build.
+
+In this guide you make a small documentation site with two pages and a navigation, then you publish it. You need Java 17 or later, and Gradle or Maven.
+
+== Write two pages
+
+[source,asciidoc]
+.docs/index.adoc
+----
+= My project
+
+What it does, in one sentence.
+
+== Documentation
+
+* xref:guide/install.adoc[Install it]
+----
+
+[source,asciidoc]
+.docs/guide/install.adoc
+----
+= Install it
+
+== With a package manager
+
+[source,shell]
+-----
+brew install my-project
+-----
+----
+
+== Set up the build
+
+[tabs]
+======
+Gradle::
++
+.build.gradle
+[source,groovy]
+----
+plugins {
+    id 'org.asciidoctor.jvm.convert' version '4.0.5'
+}
+
+repositories {
+    mavenCentral()
+}
+
+configurations {
+    asciidoctorExtensions
+}
+
+dependencies {
+    asciidoctorExtensions 'fr.jmini.asciidoctorj:site-backend:1.0.0'
+}
+
+asciidoctorj {
+    version = '2.5.13'
+}
+
+asciidoctor {
+    configurations 'asciidoctorExtensions'
+    sourceDir = file('docs')
+    baseDirFollowsSourceFile()
+    outputOptions {
+        backends 'jmini-html'
+    }
+    attributes 'site-title': 'My project', 'toc': 'left'
+}
+----
+
+Maven::
++
+--
+In the `<plugins>` of `pom.xml`:
+
+[source,xml]
+----
+<plugin>
+  <groupId>org.asciidoctor</groupId>
+  <artifactId>asciidoctor-maven-plugin</artifactId>
+  <version>3.2.0</version>
+  <dependencies>
+    <dependency>
+      <groupId>fr.jmini.asciidoctorj</groupId>
+      <artifactId>site-backend</artifactId>
+      <version>1.0.0</version>
+    </dependency>
+  </dependencies>
+  <configuration>
+    <sourceDirectory>docs</sourceDirectory>
+    <backend>jmini-html</backend>
+    <preserveDirectories>true</preserveDirectories>
+    <attributes>
+      <site-title>My project</site-title>
+      <toc>left</toc>
+    </attributes>
+  </configuration>
+</plugin>
+----
+--
+======
+
+`site-title` is the title of the site, in the banner at the top of all the pages. `toc` with the value `left` shows the _left menu_: the title and the headings of the page.
+
+Do not set `source-highlighter`, the attribute of Asciidoctor for the colours of the code: here they are added in the page.
+
+== Convert the pages
+
+[tabs]
+====
+Gradle::
++
+[source,shell]
+-----
+./gradlew asciidoctor
+-----
++
+The site is in `build/docs/asciidoc`.
+
+Maven::
++
+[source,shell]
+-----
+mvn asciidoctor:process-asciidoc
+-----
++
+The site is in `target/generated-docs`.
+====
+
+Open `index.html` in a browser, no server is needed:
+
+----
+├── index.html
+├── css
+│   └── site.css
+├── guide
+│   └── install.html
+├── img
+└── js
+----
+
+With Gradle, the gray line under the title shows the version of the project. If it says _version unspecified_, add `version = '1.0.0'` to `build.gradle`.
+
+[#maven-subfolder]
+[IMPORTANT]
+====
+With Maven, add `:site-root: ..` under the title of `install.adoc`, because this page is in a subfolder and Maven does not tell it to the backend:
+
+[source,asciidoc]
+----
+= Install it
+:site-root: ..
+----
+
+Without it, the page has its own copy of the folders `css`, `img` and `js`, and the build stops once the site has a navigation. With Gradle there is nothing to do.
+====
+
+[#navigation]
+== Add a navigation
+
+With several pages, a _navigation_ helps to go from one to the other. It is a list of links in a file, and is in the banner of all the pages:
+
+[source,asciidoc]
+.docs/_nav.adoc
+----
+* xref:guide/install.adoc[Install it]
+* Project
+** https://github.com/me/my-project[GitHub]
+** https://github.com/me/my-project/issues[Issues]
+----
+
+_Project_ is a group: a click on it shows its two links. The `_` at the start of the name says that this file is not a page.
+
+Give the path of the file, from the folder of the sources, with the attribute `site-nav`:
+
+[tabs]
+====
+Gradle::
++
+[source,groovy]
+-----
+attributes 'site-title': 'My project', 'site-nav': '_nav.adoc', 'toc': 'left'
+-----
+
+Maven::
++
+[source,xml]
+-----
+<attributes>
+  <site-title>My project</site-title>
+  <site-nav>_nav.adoc</site-nav>
+  <toc>left</toc>
+</attributes>
+-----
+====
+
+Convert the pages again. The site also has two new files, `llms.txt` and `llms-full.txt`: they are xref:configuration.adoc#llms[for coding agents].
+
+== Publish it
+
+The site is a folder of static files: any web server can publish it. With https://pages.github.com[GitHub Pages], the branch `gh-pages` often contains it.
+The Gradle plugin https://github.com/ajoberstar/gradle-git-publish[gradle-git-publish] updates this branch.
+
+== Next steps
+
+* xref:features.adoc[Features]: what a page can contain, with tabs, callouts and folded code
+* xref:configuration.adoc[Configuration]: all the attributes, the rules of the navigation, and how to change the colours
+
+// Page: features.html
+= Features
+Jane Doe; John Doe
+:description: What a page can contain, with its source
+:experimental:
+
+What a page can contain with `jmini-html`, a _backend_ of https://asciidoctor.org[Asciidoctor] for documentation sites: it decides how the HTML made from texts in AsciiDoc looks. Each part is shown as it looks, with its source when it is not obvious.
+To make a site with it, read the xref:user-guide.adoc[user guide].
+
+== Around the text
+
+This page is an example of it:
+
+* **The banner**, at the top, has the title of the site, the navigation, and the switch between the light and the dark mode. The first time, the mode is the one of the system.
+* **The left menu** has the title and the headings of the page, and follows it when you scroll. On a small screen, a button opens it.
+* **The gray line** under the title has the authors, the version and the date. The two authors of this page are invented, to show it:
+
+[source,asciidoc]
+----
+= Features
+Jane Doe; John Doe
+----
+
+The title, the navigation and the left menu are set in the xref:configuration.adoc[configuration].
+
+== Code
+
+[source,asciidoc,subs="specialcharacters"]
+----
+[source,java]
+-----
+int count = accounts.size(); // <1>
+-----
+<1> A callout
+----
+
+[source,java]
+----
+int count = accounts.size(); // <1>
+----
+<1> A callout
+
+A _callout_ is a number in the code, with its explanation below. The button to copy the code is at the bottom right of the block, when the mouse is over it. It does not copy the callouts.
+
+The language of the block, here `java`, gives the colours. The languages are the ones of https://highlightjs.org[highlight.js] which are in https://github.com/jmini/asciidoctorj-site-backend/blob/main/src/main/js/site/highlight.js[this list], for example GraphQL:
+
+[source,graphql]
+----
+query country($code: ID!) {
+  country(code: $code) {
+    name
+  }
+}
+----
+
+A block without a language has no colours:
+
+----
+docs
+└── index.adoc
+----
+
+=== Folded parts
+
+A part of the code which is _folded_ is hidden until the reader asks for it, with a button next to the one to copy. In Java, Kotlin and Groovy, the imports are folded.
+The comments `@fold:on` and `@fold:off` fold another part, with an optional text in its place:
+
+[source,asciidoc,subs="specialcharacters"]
+----
+[source,java]
+-----
+package com.example;
+
+import java.util.List;
+import java.util.Map;
+
+public class Account {
+
+    // @fold:on // fields
+    private String name;
+
+    private List<String> tags;
+    // @fold:off
+
+    public String getName() {
+        return this.name; // <1>
+    }
+}
+-----
+<1> A callout after a folded part
+----
+
+[source,java]
+----
+package com.example;
+
+import java.util.List;
+import java.util.Map;
+
+public class Account {
+
+    // @fold:on // fields
+    private String name;
+
+    private List<String> tags;
+    // @fold:off
+
+    public String getName() {
+        return this.name; // <1>
+    }
+}
+----
+<1> A callout after a folded part
+
+The attribute `fold` changes this for the site, a page or a block. Its values are `imports`, `tags` (the parts between the comments), `all` or `none`:
+
+[source,asciidoc]
+----
+[source,java,fold="none"]
+----
+
+For a block, `-imports` or `+tags` removes or adds one kind to the value of the page.
+
+== Tabs
+
+[source,asciidoc]
+----
+[tabs]
+====
+Gradle::
++
+One line
+
+Maven::
++
+Another one
+====
+----
+
+[tabs]
+====
+Gradle::
++
+One line
+
+Maven::
++
+Another one
+====
+
+The block is the one of https://github.com/asciidoctor/asciidoctor-tabs[asciidoctor-tabs], which is in the library.
+
+== Diagrams and images
+
+An image has a white background in the dark mode, because a diagram often has dark texts:
+
+[source,asciidoc]
+----
+[plantuml,pages,svg]
+....
+!pragma layout smetana
+skinparam shadowing false
+rectangle "AsciiDoc files" as adoc
+rectangle "A site" as site
+adoc -right-> site : jmini-html
+....
+----
+
+[plantuml,pages,svg]
+....
+!pragma layout smetana
+skinparam shadowing false
+rectangle "AsciiDoc files" as adoc
+rectangle "A site" as site
+adoc -right-> site : jmini-html
+....
+
+The diagrams are made by https://docs.asciidoctor.org/diagram-extension/latest/[Asciidoctor Diagram], which is not in the library: add it to your build. Without it, the page shows the text of the diagram.
+
+== Admonitions
+
+[source,asciidoc]
+----
+NOTE: This is a note.
+----
+
+NOTE: This is a note.
+
+TIP: This is a tip.
+
+IMPORTANT: This is important.
+
+WARNING: This is a warning.
+
+CAUTION: This needs caution.
+
+== Other blocks
+
+They have the usual https://docs.asciidoctor.org/asciidoc/latest/syntax-quick-reference/[syntax of AsciiDoc].
+
+.A table
+[cols="1,2"]
+|===
+|Name |Value
+
+|`toc` |`left`
+|`site-title` |The title in the banner
+|===
+
+* [x] A check list
+* [ ] Not done
+
+****
+A sidebar
+****
+
+====
+An example
+====
+
+[quote,Somebody]
+A quote.
+
+A key and an icon of https://fontawesome.com/v4/icons/[Font Awesome 4] are in the text. The key needs the attribute `experimental` of Asciidoctor:
+
+[source,asciidoc]
+----
+Press kbd:[Ctrl+C]. An icon: icon:github[]
+----
+
+Press kbd:[Ctrl+C]. An icon: icon:github[]
+
+// Page: configuration.html
+= Configuration
+:description: The attributes, the navigation, the files for coding agents and the colours
+
+`jmini-html` is a _backend_ of https://asciidoctor.org[Asciidoctor] for documentation sites: it decides how the HTML made from your texts in AsciiDoc looks.
+You configure it with _attributes_, the named values of Asciidoctor, in your Gradle or Maven build. This page is the reference of what you can set. To make a first site, read the xref:user-guide.adoc[user guide].
+
+For example, a site with a title, a navigation and the left menu:
+
+[tabs]
+====
+Gradle::
++
+[source,groovy]
+.build.gradle
+-----
+asciidoctor {
+    attributes 'site-title': 'My project', 'site-nav': '_nav.adoc', 'toc': 'left'
+}
+-----
+
+Maven::
++
+[source,xml]
+.pom.xml, in the configuration of asciidoctor-maven-plugin
+-----
+<attributes>
+  <site-title>My project</site-title>
+  <site-nav>_nav.adoc</site-nav>
+  <toc>left</toc>
+</attributes>
+-----
+====
+
+An attribute can also be set for one page, under its title:
+
+[source,asciidoc]
+----
+= Install it
+:fold: none
+----
+
+[#attributes]
+== Attributes
+
+[cols="1,3"]
+|===
+|Attribute |Effect
+
+|`site-title`
+|The title in the banner, with a link to the `index.html` of the site. Without it, the banner has no title.
+
+|`toc`
+|From Asciidoctor. `left` shows the _left menu_: the title and the headings of the page.
+
+|`index-link`
+|The target of the link _Back to index_, above the left menu of all the pages which are not named `index`. The default is `index.html`. There is no such link with a navigation.
+
+|`fold`
+|What is folded in the code: `imports`, `tags`, `all` or `none`. The default is `all`. See the xref:features.adoc#folded-parts[folded parts].
+
+|`site-root`
+|The path from a page to the folder of the site, see <<site-root,Pages in a subfolder>>.
+
+|`site-nav`
+|The path of the file with the <<navigation,navigation>>, from the folder of the sources. Without it, there is no navigation.
+
+|`llms-pages`
+|The pages of `llms.txt`, see <<llms,For coding agents>>. The default is the home page and all the navigation. Empty: no file.
+
+|`llms-full-pages`
+|The pages of `llms-full.txt`, with the same syntax and the same default.
+|===
+
+[#site-root]
+== Pages in a subfolder
+
+The style sheet and the scripts are written once, in the folders `css`, `img` and `js` of the site. A page in a subfolder needs the path to them, which is the attribute `site-root`.
+
+The Gradle plugin gives this path, there is nothing to do. With Maven or another tool, set it under the title of the page: `..` in a subfolder, `../..` one level deeper.
+
+[source,asciidoc]
+.docs/guide/install.adoc
+----
+= Install it
+:site-root: ..
+----
+
+Without it, the page has its own copy of the three folders. If the site has a navigation, the build stops, and the message gives the line to add.
+
+[#navigation]
+== Navigation
+
+The _navigation_ is a list of links in the banner of all the pages. It is a file, given by `site-nav`:
+
+[source,asciidoc]
+.docs/_nav.adoc
+----
+* xref:guide/install.adoc[Install it] <1>
+* Project <2>
+** xref:adr/index.adoc[Decisions]
+** https://github.com/me/my-project[GitHub]
+----
+<1> A link, to a page or to another site
+<2> A group: a click on it shows its links. It can not be a link itself
+
+The rules of this file:
+
+* There are at most two levels, and room for about six entries in the banner.
+* A mistake stops the build: a link to a page which does not exist, an entry which is neither a link nor a group, a third level.
+* The entry of the current page is highlighted. For a page which is not in the list, it is the `index` page of its folder, if this one is in the list.
+* The file only knows the attributes of the build, not the ones of a page.
+
+[#llms]
+== For coding agents
+
+A site with a navigation also has two files for the programs which read it, such as coding agents:
+
+* `llms.txt`, in the format of https://llmstxt.org[llmstxt.org]: the title, a summary, and the links to the home page and the pages of the navigation. All the pages tell where it is.
+* `llms-full.txt`: the text of these pages in one file. It is in AsciiDoc, with the content of its includes.
+
+There is nothing to configure. They are written with the home page, `index.adoc` in the folder of the sources. The summary is its attribute `description`, or else its first paragraph.
+To say more about a page in the list, add a description under its title:
+
+[source,asciidoc]
+----
+= Install it
+:description: The dependencies for Gradle and Maven
+----
+
+The attributes `llms-pages` and `llms-full-pages` choose the pages of each file. Here `Project` is a group of the navigation, `Install it` is another entry of the navigation, and `reference` is a folder:
+
+[cols="2,3"]
+|===
+|Value |Pages
+
+|`!Project` |All, without this entry of the navigation and its links
+|`!Project, reference/*.adoc` |The same, and all the pages of a folder. They do not need to be in the navigation
+|`Install it, index.adoc` |Only these ones, in this order
+|empty |None: the file is not written
+|===
+
+A name which does not exist stops the build.
+
+For example, to keep the pages about the development of the project out of the text:
+
+[source,groovy]
+.build.gradle
+----
+attributes 'site-title': 'My project', 'site-nav': '_nav.adoc', 'toc': 'left',
+           'llms-full-pages': '!Project'
+----
+
+[#colours]
+== Colours
+
+The colours are CSS variables. To change them, use a https://docs.asciidoctor.org/asciidoctor/latest/docinfo/[docinfo file]: Asciidoctor adds it to the head of the pages, after the style sheet.
+For example, to change the colour of the links in the light and in the dark mode:
+
+[source,html]
+.docs/docinfo.html
+----
+<style>
+:root { --link-font-color: #a03060; }
+html.dark-theme { --link-font-color: #f0a0c0; }
+</style>
+----
+
+Two attributes of Asciidoctor are needed: `docinfo` with the value `shared`, and `docinfodir`, the absolute path of the folder with this file, for the pages in a subfolder:
+
+[source,groovy]
+.build.gradle
+----
+attributes 'site-title': 'My project', 'toc': 'left',
+           'docinfo': 'shared', 'docinfodir': file('docs').absolutePath
+----
+
+The variables are in https://github.com/jmini/asciidoctorj-site-backend/blob/main/src/main/css/settings.css[settings.css]
+and https://github.com/jmini/asciidoctorj-site-backend/blob/main/src/main/css/settings-dark.css[settings-dark.css].
+
+Only the variables and the selector `html.dark-theme` are stable. The other classes of the HTML can change with a minor version, see the xref:adr/0003-semantic-versioning.adoc[rules of the versions].

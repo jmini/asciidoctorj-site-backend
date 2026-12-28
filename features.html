@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Asciidoctor 2.0.26">
+<meta name="description" content="What a page can contain, with its source">
+<meta name="author" content="Jane Doe, John Doe">
+<title>Features</title>
+<link rel="stylesheet" href="css/site.css">
+<script src="js/setup.js"></script><script defer src="js/site.js"></script>
+<link rel="stylesheet" href="css/font-awesome.css">
+<link rel="describedby" href="llms.txt">
+</head>
+<body class="article toc2 toc-left"><div id="banner-container" class="container" role="banner">
+  <div id="banner" class="contained" role="banner">
+    <a id="site-title" href="index.html">AsciidoctorJ site backend</a>
+    <button id="toggle-nav" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" aria-label="Site"><ul>
+<li><a href="user-guide.html">User guide</a></li>
+<li><a href="features.html" class="current" aria-current="page">Features</a></li>
+<li><a href="configuration.html">Configuration</a></li>
+<li><a href="spring-style-guide.html">Example</a></li>
+<li><details><summary>Project</summary>
+<ul>
+<li><a href="architecture.html">Architecture</a></li>
+<li><a href="adr/index.html">Decision records</a></li>
+<li><a href="build.html">Build and release</a></li>
+<li><a href="https://github.com/jmini/asciidoctorj-site-backend">GitHub</a></li>
+</ul></details></li>
+</ul></nav>
+    <div id="switch-theme">
+      <input type="checkbox" id="switch-theme-checkbox" />
+      <label for="switch-theme-checkbox">Dark Theme</label>
+    </div>
+  </div>
+</div>
+<div id="tocbar-container" class="container" role="navigation">
+  <div id="tocbar" class="contained" role="navigation">
+    <button id="toggle-toc"></button>
+  </div>
+</div>
+<div id="main-container" class="container">
+  <div id="main" class="contained">
+    <div id="doc" class="doc">
+<div id="header">
+<h1>Features</h1>
+<div class="details">
+<span id="author" class="author">Jane Doe</span><br>
+<span id="author2" class="author">John Doe</span><br>
+<span id="revnumber">version 1.0.0,</span>
+<span id="revdate">2026-12-28</span>
+</div>
+<div id="toc" class="toc2">
+<div id="toctitle">Table of Contents</div>
+<span id="toc-page-title"><a href="#">Features</a></span><ul class="sectlevel1">
+<li><a href="#around-the-text">Around the text</a></li>
+<li><a href="#code">Code</a>
+<ul class="sectlevel2">
+<li><a href="#folded-parts">Folded parts</a></li>
+</ul>
+</li>
+<li><a href="#tabs">Tabs</a></li>
+<li><a href="#diagrams-and-images">Diagrams and images</a></li>
+<li><a href="#admonitions">Admonitions</a></li>
+<li><a href="#other-blocks">Other blocks</a></li>
+</ul>
+</div>
+</div>
+<div id="content">
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>What a page can contain with <code>jmini-html</code>, a <em>backend</em> of <a href="https://asciidoctor.org">Asciidoctor</a> for documentation sites: it decides how the HTML made from texts in AsciiDoc looks. Each part is shown as it looks, with its source when it is not obvious.
+To make a site with it, read the <a href="user-guide.html">user guide</a>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="around-the-text"><a class="anchor" href="#around-the-text"></a>Around the text</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This page is an example of it:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>The banner</strong>, at the top, has the title of the site, the navigation, and the switch between the light and the dark mode. The first time, the mode is the one of the system.</p>
+</li>
+<li>
+<p><strong>The left menu</strong> has the title and the headings of the page, and follows it when you scroll. On a small screen, a button opens it.</p>
+</li>
+<li>
+<p><strong>The gray line</strong> under the title has the authors, the version and the date. The two authors of this page are invented, to show it:</p>
+</li>
+</ul>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-asciidoc" data-lang="asciidoc">= Features
+Jane Doe; John Doe</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The title, the navigation and the left menu are set in the <a href="configuration.html">configuration</a>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="code"><a class="anchor" href="#code"></a>Code</h2>
+<div class="sectionbody">
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-asciidoc" data-lang="asciidoc">[source,java]
+-----
+int count = accounts.size(); // &lt;1&gt;
+-----
+&lt;1&gt; A callout</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-java" data-lang="java">int count = accounts.size(); <i class="conum" data-value="1"></i><b>(1)</b></code></pre>
+</div>
+</div>
+<div class="colist arabic">
+<table>
+<tr>
+<td><i class="conum" data-value="1"></i><b>1</b></td>
+<td>A callout</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>A <em>callout</em> is a number in the code, with its explanation below. The button to copy the code is at the bottom right of the block, when the mouse is over it. It does not copy the callouts.</p>
+</div>
+<div class="paragraph">
+<p>The language of the block, here <code>java</code>, gives the colours. The languages are the ones of <a href="https://highlightjs.org">highlight.js</a> which are in <a href="https://github.com/jmini/asciidoctorj-site-backend/blob/main/src/main/js/site/highlight.js">this list</a>, for example GraphQL:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-graphql" data-lang="graphql">query country($code: ID!) {
+  country(code: $code) {
+    name
+  }
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>A block without a language has no colours:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>docs
+└── index.adoc</pre>
+</div>
+</div>
+<div class="sect2">
+<h3 id="folded-parts"><a class="anchor" href="#folded-parts"></a>Folded parts</h3>
+<div class="paragraph">
+<p>A part of the code which is <em>folded</em> is hidden until the reader asks for it, with a button next to the one to copy. In Java, Kotlin and Groovy, the imports are folded.
+The comments <code>@fold:on</code> and <code>@fold:off</code> fold another part, with an optional text in its place:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-asciidoc" data-lang="asciidoc">[source,java]
+-----
+package com.example;
+
+import java.util.List;
+import java.util.Map;
+
+public class Account {
+
+    // @fold:on // fields
+    private String name;
+
+    private List&lt;String&gt; tags;
+    // @fold:off
+
+    public String getName() {
+        return this.name; // &lt;1&gt;
+    }
+}
+-----
+&lt;1&gt; A callout after a folded part</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-java" data-lang="java"><span class="fold-block">package com.example;
+
+</span><span class="fold-block hide-when-folded">import java.util.List;
+import java.util.Map;
+
+</span><span class="fold-block">public class Account {
+
+</span><span class="fold-block hide-when-unfolded">    // fields
+
+</span><span class="fold-block hide-when-folded">    private String name;
+
+    private List&lt;String&gt; tags;
+
+</span><span class="fold-block">    public String getName() {
+        return this.name; <i class="conum" data-value="1"></i><b>(1)</b>
+    }
+}
+</span></code></pre>
+</div>
+</div>
+<div class="colist arabic">
+<table>
+<tr>
+<td><i class="conum" data-value="1"></i><b>1</b></td>
+<td>A callout after a folded part</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>The attribute <code>fold</code> changes this for the site, a page or a block. Its values are <code>imports</code>, <code>tags</code> (the parts between the comments), <code>all</code> or <code>none</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-asciidoc" data-lang="asciidoc">[source,java,fold="none"]</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>For a block, <code>-imports</code> or <code>+tags</code> removes or adds one kind to the value of the page.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="tabs"><a class="anchor" href="#tabs"></a>Tabs</h2>
+<div class="sectionbody">
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-asciidoc" data-lang="asciidoc">[tabs]
+====
+Gradle::
++
+One line
+
+Maven::
++
+Another one
+====</code></pre>
+</div>
+</div>
+<div id="tabs-1" class="openblock tabs is-loading">
+<div class="content">
+<div class="ulist tablist">
+<ul>
+<li id="tabs-1-gradle" class="tab">
+<p>Gradle</p>
+</li>
+<li id="tabs-1-maven" class="tab">
+<p>Maven</p>
+</li>
+</ul>
+</div>
+<div id="tabs-1-gradle--panel" class="tabpanel" aria-labelledby="tabs-1-gradle">
+<div class="paragraph">
+<p>One line</p>
+</div>
+</div>
+<div id="tabs-1-maven--panel" class="tabpanel" aria-labelledby="tabs-1-maven">
+<div class="paragraph">
+<p>Another one</p>
+</div>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>The block is the one of <a href="https://github.com/asciidoctor/asciidoctor-tabs">asciidoctor-tabs</a>, which is in the library.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="diagrams-and-images"><a class="anchor" href="#diagrams-and-images"></a>Diagrams and images</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>An image has a white background in the dark mode, because a diagram often has dark texts:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-asciidoc" data-lang="asciidoc">[plantuml,pages,svg]
+....
+!pragma layout smetana
+skinparam shadowing false
+rectangle "AsciiDoc files" as adoc
+rectangle "A site" as site
+adoc -right-&gt; site : jmini-html
+....</code></pre>
+</div>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="pages.svg" alt="pages" width="270" height="54">
+</div>
+</div>
+<div class="paragraph">
+<p>The diagrams are made by <a href="https://docs.asciidoctor.org/diagram-extension/latest/">Asciidoctor Diagram</a>, which is not in the library: add it to your build. Without it, the page shows the text of the diagram.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="admonitions"><a class="anchor" href="#admonitions"></a>Admonitions</h2>
+<div class="sectionbody">
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-asciidoc" data-lang="asciidoc">NOTE: This is a note.</code></pre>
+</div>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+This is a note.
+</td>
+</tr>
+</table>
+</div>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-tip" title="Tip"></i>
+</td>
+<td class="content">
+This is a tip.
+</td>
+</tr>
+</table>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+This is important.
+</td>
+</tr>
+</table>
+</div>
+<div class="admonitionblock warning">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-warning" title="Warning"></i>
+</td>
+<td class="content">
+This is a warning.
+</td>
+</tr>
+</table>
+</div>
+<div class="admonitionblock caution">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-caution" title="Caution"></i>
+</td>
+<td class="content">
+This needs caution.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="other-blocks"><a class="anchor" href="#other-blocks"></a>Other blocks</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>They have the usual <a href="https://docs.asciidoctor.org/asciidoc/latest/syntax-quick-reference/">syntax of AsciiDoc</a>.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 1. A table</caption>
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 66.6667%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Name</th>
+<th class="tableblock halign-left valign-top">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>toc</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>left</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>site-title</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The title in the banner</p></td>
+</tr>
+</tbody>
+</table>
+<div class="ulist checklist">
+<ul class="checklist">
+<li>
+<p><i class="fa fa-check-square-o"></i> A check list</p>
+</li>
+<li>
+<p><i class="fa fa-square-o"></i> Not done</p>
+</li>
+</ul>
+</div>
+<div class="sidebarblock">
+<div class="content">
+<div class="paragraph">
+<p>A sidebar</p>
+</div>
+</div>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p>An example</p>
+</div>
+</div>
+</div>
+<div class="quoteblock">
+<blockquote>
+A quote.
+</blockquote>
+<div class="attribution">
+&#8212; Somebody
+</div>
+</div>
+<div class="paragraph">
+<p>A key and an icon of <a href="https://fontawesome.com/v4/icons/">Font Awesome 4</a> are in the text. The key needs the attribute <code>experimental</code> of Asciidoctor:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-asciidoc" data-lang="asciidoc">Press kbd:[Ctrl+C]. An icon: icon:github[]</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Press <span class="keyseq"><kbd>Ctrl</kbd>+<kbd>C</kbd></span>. An icon: <span class="icon"><i class="fa fa-github"></i></span></p>
+</div>
+</div>
+</div>
+</div>
+<div id="footer">
+<div id="footer-text">
+Version 1.0.0<br>
+Last updated 2026-12-28 09:14:04 +0100
+</div>
+</div>
+<script src="js/asciidoctor-tabs.js"></script>
+</div>
+  </div>
+</div>
+</body>
+</html>
