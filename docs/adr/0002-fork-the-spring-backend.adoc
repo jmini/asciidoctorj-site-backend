@@ -1,11 +1,11 @@
 = 2. Fork the backend of Spring, and remove what is specific to it
 
-xref:../index.adoc[AsciidoctorJ site backend] is a _backend_ of https://asciidoctor.org[Asciidoctor] for documentation sites: it decides how the HTML made from texts in AsciiDoc looks. It is a fork of https://github.com/spring-io/spring-asciidoctor-backends[spring-asciidoctor-backends], the backend of the Spring documentation.
-
 *Status:* accepted +
 *Date:* 2026-12-26
 
 == Context
+
+A _backend_ of https://asciidoctor.org[Asciidoctor] decides how the HTML made from texts in AsciiDoc looks.
 
 Several projects publish a small documentation site made with Asciidoctor and Gradle. The default style of Asciidoctor is clean, but has no dark mode, no button to copy the code, and a
 menu which does not follow the page. The wishes: these features, static files, and almost nothing to configure or to copy in each project.

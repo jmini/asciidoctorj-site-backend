@@ -1,13 +1,11 @@
 = 3. Semantic versioning
 
-xref:../index.adoc[AsciidoctorJ site backend] is a _backend_ of https://asciidoctor.org[Asciidoctor] for documentation sites: it decides how the HTML made from texts in AsciiDoc looks. It is a fork of https://github.com/spring-io/spring-asciidoctor-backends[spring-asciidoctor-backends], the backend of the Spring documentation, named _the original project_ here.
-
 *Status:* accepted +
 *Date:* 2026-12-26
 
 == Context
 
-The original project has versions `0.0.x`, the last one is `0.0.7`. They do not say if an update can break a site.
+The original project, https://github.com/spring-io/spring-asciidoctor-backends[spring-asciidoctor-backends], has versions `0.0.x`, the last one is `0.0.7`. They do not say if an update can break a site.
 
 A site does not call the code of this library. It depends on the name of the backend, on the attributes, and on the syntax for the pages. Some sites also change the colours with the CSS
 variables. And the look can change with any version, also when nothing is broken.

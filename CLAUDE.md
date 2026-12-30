@@ -37,9 +37,10 @@ The jar contains the converter as an installed gem (`gems/`, `specifications/`),
 
 ## Documentation
 
-- A reader can start with any page of `docs/`. Its first lines say what the page is for, and what Asciidoctor, a backend and `jmini-html` are, in one or two sentences, with an example or a diagram if it helps. The details are links, not copies.
+- A reader can start with any page of `docs/`, except the decision records. Its first lines say what the page is for, and what Asciidoctor, a backend and `jmini-html` are, in one or two sentences, with an example or a diagram if it helps. The details are links, not copies.
 - Name the things, do not number the steps.
 - One word for one thing: the _navigation_ is in the banner, the _left menu_ has the headings of the page, the _home page_ is the `index` of the site.
+- A decision record starts with its status and its date. The words that it needs are defined at the start of its section "Context". It does not present the project: `docs/adr/index.adoc` does.
 - `docs/user-guide.adoc` has nothing optional: an attribute or an option goes to `docs/configuration.adoc`, the content of a page to `docs/features.adoc`.
 
 ## Rules
